@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#ffffff">
+
+    <RelativeLayout
+        android:id="@+id/predefplaylist_label"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="10dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/artistbkicon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="15dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/back" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/songlist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="Artists"
+            android:textColor="#000000"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/linearparent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/predefplaylist_label"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="0dp"
+        android:orientation="vertical"
+        android:weightSum="1">
+
+        <com.baoyz.expandablelistview.SwipeMenuExpandableListView
+            android:id="@+id/explistViewArtist"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="0.7"
+            android:clickable="false"
+            android:divider="@color/colorPrimaryDark"
+            android:dividerHeight="0.4dp" />
+
+        <LinearLayout
+            android:id="@+id/linearfirstartist"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.2"
+            android:background="@color/colorPrimaryDark"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_weight="0.25">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/nextimage"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.3"
+                    android:paddingTop="20dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/sng" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_weight="0.5"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/SongTitlesearchartist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.5"
+                    android:ellipsize="marquee"
+                    android:fadingEdge="horizontal"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true"
+                    android:text="Song"
+                    android:textColor="#ffffff"
+                    android:textSize="20sp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/ArtistTitlesearchartist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="marquee"
+                    android:fadingEdge="horizontal"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true"
+                    android:text="Artist"
+                    android:textColor="#ffffff"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_weight="0.2">
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btpausesearchartist"
+                    android:layout_width="56dp"
+                    android:layout_height="38dp"
+                    android:background="@color/colorPrimaryDark"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/miniplayerplaypause" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_gravity="bottom"
+            android:layout_weight="0.1"
+            android:background="#ffffff"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/contentmenuplayerscreen"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="0.11"
+                android:background="#ffffff"
+                android:paddingTop="0dp"
+                android:src="@drawable/player" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/contentmenuartist"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="0.11"
+                android:background="#ffffff"
+                android:src="@drawable/tabmusiclist" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/Searchartist"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="0.11"
+                android:background="#ffffff"
+                android:src="@drawable/search" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="0.11">
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/Settingartist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:background="#ffffff"
+                    android:src="@drawable/setting" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignEnd="@+id/Settingartist"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="13dp"
+                    android:background="@drawable/setting_circle"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="5dp"
+                    android:text="1"
+                    android:visibility="gone"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ffffff"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context="com.alenka_smartmusicplayer.activities.Splash_Activity">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imgID"
+        android:layout_width="220dp"
+        android:layout_height="190dp"
+        android:contentDescription="@string/blank"
+        android:scaleType="fitXY"
+        android:src="@drawable/logo5" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtAlenkaMusic"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:text="Alenka SmartMusic Player"
+        android:textColor="@color/colorPrimaryDark"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtTokenId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/century_gothic"
+        android:textColor="@color/colorPrimaryDark"
+        android:textSize="18sp" />
+
+    <!--<com.gmail.samehadar.iosdialog.CamomileSpinner
+        android:layout_width="40dp"
+        android:id="@+id/spinner"
+        android:layout_marginTop="10dp"
+        android:layout_height="40dp" />-->
+
+    <com.razzaghimahdi78.dotsloading.circle.LoadingCircleRotation
+        android:id="@+id/spinner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:visibility="gone"
+        app:dots_color="@color/colorPrimaryDark"
+        app:dots_duration="800"
+        app:dots_size="10dp" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtCurrentProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/century_gothic"
+        android:textColor="@color/colorPrimaryDark" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtverNo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:text="Version 4.4"
+        android:textColor="@color/colorPrimaryDark"
+        android:textSize="15sp" />
+
+</LinearLayout>

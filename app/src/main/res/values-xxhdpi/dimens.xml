@@ -1,0 +1,39 @@
+<resources>
+    <!--dimens-values-7'' - 620 * 1280  -->
+
+
+    <!--login activity-->
+
+    <!--  Margin set to display in tv -->
+
+    <dimen name="margin_left_for_tv">2dp</dimen>
+    <dimen name="margin_right_for_tv">2dp</dimen>
+
+    <!--Edit text login Activity-->
+
+    <!--Login Activity buttons-->
+
+    <!--splash screen width-->
+
+    <!--PlayerActivity-->
+
+    <dimen name="listview_dividerHeight">1dp</dimen>
+
+    <!--OnLine Activity-->
+
+    <!--Homeactivity-->
+
+    <!--listview textSize-->
+
+
+    <dimen name="size_300dp">280dp</dimen>
+
+
+    <!--Dimens XXHDPI-->
+    <dimen name="size_5_dp">6dp</dimen>
+    <dimen name="size_7_dp">8dp</dimen>
+    <dimen name="size_8_dp">9dp</dimen>
+    <dimen name="size_15_sp">16sp</dimen>
+    <dimen name="size_20_dp">21dp</dimen>
+
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+
+
+    <!--login activity-->
+
+    <!--Edit text login Activity-->
+
+    <!--Login Activity buttons-->
+
+    <!--splash screen width-->
+
+    <!--PlayerActivity-->
+
+    <dimen name="listview_dividerHeight">1dp</dimen>
+
+    <!--OnLine Activity-->
+
+    <!--Homeactivity-->
+
+    <!--listview textSize-->
+
+</resources>

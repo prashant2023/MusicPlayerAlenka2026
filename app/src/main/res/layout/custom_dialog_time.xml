@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="280dp"
+    android:layout_height="260dp"
+    android:layout_gravity="center"
+    android:background="@drawable/chipcircle"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="5dp">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:weightSum="1">
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnCanceltimer"
+            android:layout_width="20dp"
+            android:layout_height="0dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="0.07"
+            android:background="@drawable/chipcircle"
+            android:scaleType="fitXY"
+            android:src="@drawable/cross"
+            android:visibility="gone" />
+
+        <TimePicker
+            android:id="@+id/timePickerfrschd"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="1dp"
+            android:layout_weight="0.80"
+            android:timePickerMode="spinner" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/txtgettime"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.10"
+            android:gravity="center"
+            android:text="GET TIME"
+            android:textColor="@color/colorPrimaryDark" />
+
+    </LinearLayout>
+
+
+</LinearLayout>

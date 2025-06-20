@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#FF4081</color>
+
+    <color name="chip">#DCDCDC</color>
+    <color name="themecolor">#3F51B5</color>
+    <color name="white">#ffffff</color>
+    <color name="black">#000000</color>
+    <color name="greynormal">#eeeeee</color>
+    <color name="payment_background">#FFA07A</color>
+    <color name="chipunchecked">#DCDCDC</color>
+
+
+    <!--ToolBar color-->
+    <color name="main_top_status_bar_color">#0f7db0</color>
+    <color name="player_color">#4cbde7</color>
+    <drawable name="selected">#98daf2</drawable>
+    <color name="player_background">#778899</color>
+    <color name="red">#EA392C</color>
+</resources>

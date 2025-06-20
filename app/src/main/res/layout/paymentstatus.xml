@@ -1,0 +1,68 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="5dp">
+
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/paymenticon"
+        android:layout_width="70dp"
+        android:layout_height="75dp"
+        android:layout_centerInParent="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="5dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/successful" />
+
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtpayment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/paymenticon"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="5dp"
+        android:text="Payment Successful"
+        android:textColor="#000000"
+        android:textSize="35sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtstatic"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/txtpayment"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="5dp"
+        android:text="We sent your player License Key to your email address.
+                      Don't see the mail? check your spam"
+        android:textAlignment="center"
+        android:textColor="#000000"
+        android:textSize="15sp" />
+
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtstatic1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/txtstatic"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:text="Active your License and start playing music"
+        android:textAlignment="center"
+        android:textColor="#000000"
+        android:textSize="15sp" />
+
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btntologin"
+        android:layout_width="225dp"
+        android:layout_height="60dp"
+        android:layout_below="@id/txtstatic1"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/mybutton"
+        android:text="Login Player"
+        android:textColor="#ffffff"
+        android:textStyle="bold" />
+</RelativeLayout>

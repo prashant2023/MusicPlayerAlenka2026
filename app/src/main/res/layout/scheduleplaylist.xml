@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ffffff"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <RelativeLayout
+            android:id="@+id/layoutRcreateplaylist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="0dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/createschedulebackicon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/back" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="5dp"
+                android:text="Create Schedule"
+                android:textColor="#000000"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/addschdicon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/add" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/genre1"
+                android:layout_width="match_parent"
+                android:layout_height="25dp"
+                android:layout_below="@id/createschedulebackicon"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="25dp"
+                android:text="Select Schedule"
+                android:textColor="@color/colorPrimary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/dropdownplaylistschd"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_below="@+id/genre1"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="15dp"
+                android:background="@drawable/dropdownboxshape">
+
+            </Spinner>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/schd"
+                android:layout_width="match_parent"
+                android:layout_height="25dp"
+                android:layout_below="@id/dropdownplaylistschd"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="5dp"
+                android:text="Select Playlist"
+                android:textColor="@color/colorPrimary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/dropdownplaylist"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_below="@id/schd"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="15dp"
+                android:background="@drawable/dropdownboxshape">
+
+            </Spinner>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvdays"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:layout_below="@+id/dropdownplaylist"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="5dp"
+                android:text="Select Days"
+                android:textColor="@color/colorPrimary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvtap"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:layout_below="@+id/tvdays"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="2dp"
+                android:text="Choose by tapping an icon"
+                android:textColor="@color/colorPrimary"
+                android:textSize="15sp" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipfiltercreateschd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tvtap"
+                android:layout_marginStart="5dp"
+                app:chipSpacingHorizontal="5dp">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/S"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:padding="6dp"
+                    android:text="Su"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    app:chipBackgroundColor="@drawable/compoundbutton" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/M"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:padding="6dp"
+                    android:text="M"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    app:chipBackgroundColor="@drawable/compoundbutton" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/T"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:padding="6dp"
+                    android:text="Tu"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    app:chipBackgroundColor="@drawable/compoundbutton" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/W"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:padding="6dp"
+                    android:text="W"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    app:chipBackgroundColor="@drawable/compoundbutton" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/thur"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:padding="6dp"
+                    android:text="Th"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    app:chipBackgroundColor="@drawable/compoundbutton" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/F"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:padding="6dp"
+                    android:text="F"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    app:chipBackgroundColor="@drawable/compoundbutton" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/sat"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:padding="6dp"
+                    android:text="S"
+                    android:textAlignment="center"
+                    android:textColor="@color/black"
+                    app:chipBackgroundColor="@drawable/compoundbutton" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/chipfiltercreateschd"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="5dp"
+                android:text="Set Time"
+                android:textColor="@color/colorPrimary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+
+            <LinearLayout
+                android:id="@+id/lineartimesch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/time"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal"
+                android:weightSum="1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.50"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Start Time"
+                        android:textAlignment="center"
+                        android:textColor="#000000"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/dialogstrTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/chipcircle"
+                        android:padding="15dp"
+                        android:text="09:00 AM"
+                        android:textAlignment="center"
+                        android:textColor="#000000"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lineartime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.50"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="End Time"
+                        android:textAlignment="center"
+                        android:textColor="#000000"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/dialogendTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/chipcircle"
+                        android:padding="15dp"
+                        android:text="12:00 AM"
+                        android:textAlignment="center"
+                        android:textColor="#000000"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/saveschd"
+                android:layout_width="180dp"
+                android:layout_height="55dp"
+                android:layout_below="@+id/lineartimesch"
+                android:layout_centerInParent="true"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/mybutton"
+                android:text="SAVE"
+                android:textColor="#ffffff"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/resetschd"
+                android:layout_width="180dp"
+                android:layout_height="55dp"
+                android:layout_below="@+id/saveschd"
+                android:layout_centerInParent="true"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/chipcircle"
+                android:text="RESET"
+                android:textColor="#ffffff"
+                android:textStyle="bold" />
+
+            <com.baoyz.swipemenulistview.SwipeMenuListView
+                android:id="@+id/lvViewSchd"
+                android:layout_width="match_parent"
+                android:layout_height="550dp"
+                android:layout_below="@id/resetschd"
+                android:layout_margin="5dp"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="18.0sp">
+
+            </com.baoyz.swipemenulistview.SwipeMenuListView>
+
+        </RelativeLayout>
+    </ScrollView>
+</LinearLayout>

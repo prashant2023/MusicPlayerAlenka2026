@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_alignParentStart="true"
+    tools:context="com.alenka_smartmusicplayer.activities.HomeActivity">
+
+    <com.devbrackets.android.exomedia.ui.widget.VideoView
+        android:id="@+id/video_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="0dp"
+        android:layout_marginEnd="0dp"
+        android:layout_marginBottom="0dp"
+        android:visibility="visible">
+
+        <include
+            android:id="@+id/renewlicenselay"
+            layout="@layout/renewlicense"
+            android:visibility="invisible" />
+    </com.devbrackets.android.exomedia.ui.widget.VideoView>
+
+    <include
+        android:id="@+id/playerToolbarscreen"
+        layout="@layout/player_bar" />
+
+    <include
+        android:id="@+id/songs_layout"
+        layout="@layout/songlist"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/advscheduleupdate"
+        layout="@layout/editadvschedule"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/playericon"
+        layout="@layout/playericon"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/playersettings"
+        layout="@layout/playersetting"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/contentmenuid"
+        layout="@layout/contentmenu"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/weeklyschedule"
+        layout="@layout/weeklyschedule"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/accountinfo"
+        layout="@layout/accountinfo"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/myplaylist"
+        layout="@layout/playlistview"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/createplaylist"
+        layout="@layout/playercontrols"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/recommendedplaylist"
+        layout="@layout/predefineplaylistgrid"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/createschedule"
+        layout="@layout/scheduleplaylist"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/assignschedule"
+        layout="@layout/asssignscheduleplaylist"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/advertisement"
+        layout="@layout/advertisement"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/predefineplaylistlist"
+        layout="@layout/predefineplaylistlist"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/prayer"
+        layout="@layout/prayer"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/lngSetting"
+        layout="@layout/languagesettting"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/smartsonglist"
+        layout="@layout/smartsonglist"
+        android:visibility="invisible" />
+
+
+    <include
+        android:id="@+id/predefineplaylistaftergriglistview"
+        layout="@layout/predefineplaylist"
+        android:visibility="invisible" />
+
+    <include
+        android:id="@+id/searchsongartist"
+        layout="@layout/searchsongartist"
+        android:visibility="invisible" />
+
+
+    <include
+        android:id="@+id/searchartist"
+        layout="@layout/artistlistview"
+        android:visibility="invisible" />
+
+
+    <include
+        android:id="@+id/setting"
+        layout="@layout/settings"
+        android:visibility="invisible" />
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:visibility="gone">
+
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/search"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="90dp"
+            android:background="@drawable/chipcircle"
+            android:visibility="gone" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/volume"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/size_20_dp"
+            android:layout_alignParentEnd="true"
+            android:layout_gravity="center"
+            android:paddingStart="1dp"
+            android:paddingEnd="10dp"
+            android:src="@drawable/volume_selector"
+            android:visibility="gone" />
+
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/helpimg"
+            android:layout_width="31dp"
+            android:layout_height="30dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="7dp"
+            android:paddingTop="8dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/qmark" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutProgress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/pbProcessing"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="15dp"
+            android:layout_gravity="center"
+            android:layout_marginStart="10dp"
+            android:layout_weight="0.8"
+            android:indeterminate="false"
+            android:max="100"
+            android:progressDrawable="@drawable/custom_pb" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/txtProgressPercent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.2"
+            android:gravity="center"
+            android:text="100 %"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/listViewPlaylists"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="25dp"
+        android:divider="#d3d3d3"
+        android:dividerHeight="@dimen/listview_dividerHeight"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/listViewSongs4"
+        android:layout_width="311dp"
+        android:layout_height="265dp"
+        android:layout_marginBottom="25dp"
+        android:divider="#d3d3d3"
+        android:dividerHeight="@dimen/listview_dividerHeight"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/listViewSearchfr"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="25dp"
+        android:divider="#d3d3d3"
+        android:dividerHeight="@dimen/listview_dividerHeight"
+        android:visibility="gone" />
+
+    <!--<androidx.media3.ui.PlayerView
+        android:id="@+id/simpleExoPlayer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />-->
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:visibility="gone">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/download"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="0.2"
+            android:gravity="center"
+            android:text="Songs Downloaded"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</RelativeLayout>
+
+
+

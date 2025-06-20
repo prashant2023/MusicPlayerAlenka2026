@@ -1,0 +1,25 @@
+<resources>
+    <!--AppName-->
+    <string name="app_name">Alenka SmartMusic Player</string>
+    <!--Check Internet Connection Message-->
+
+    <!--Cancel the online Music Player-->
+    <string name="alert_dialog_OnplaylistClick_title">Start New PlayList?</string>
+    <string name="alert_dialog_OnSongClick_title">Want to Play Song?</string>
+    <string name="alert_dialog_time">Time</string>
+    <string name="blank" />
+
+    <string name="drawer_open">Open</string>
+    <string name="drawer_close">Close</string>
+    <string name="nav_bar_header_player_id">Player ID</string>
+    <string name="nav_bar_header_playlist_label"> My Playlists</string>
+    <string name="login_internet_not_connected">Internet Connection Error</string>
+    <string name="login_connect_to_internet">Please connect to working Internet connection</string>
+    <string name="login_enter_username">Please enter the user name.</string>
+    <string name="login_enter_token">Please enter the license code</string>
+    <string name="mp4_file_extension">.mp4</string>
+    <string name="mp3_file_extension">.mp3</string>
+    <string name="original_files_folder">OriginalFiles</string>
+
+    <!--<string name="alert_dialog_title">New Playlist Time</string>-->
+</resources>

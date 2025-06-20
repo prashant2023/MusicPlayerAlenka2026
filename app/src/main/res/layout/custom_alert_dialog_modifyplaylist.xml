@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="370dp"
+    android:layout_height="350dp"
+    android:layout_gravity="center"
+    android:background="@drawable/mypopup"
+    android:gravity="center_horizontal">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tvdays"
+        android:layout_width="match_parent"
+        android:layout_height="25dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="5dp"
+        android:text="Select Days"
+        android:textColor="@color/colorPrimary"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tvtap"
+        android:layout_width="match_parent"
+        android:layout_height="25dp"
+        android:layout_below="@+id/tvdays"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="2dp"
+        android:text="Choose by tapping an icon"
+        android:textColor="@color/colorPrimary"
+        android:textSize="15sp" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipfilterdialogmodify"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tvtap"
+        android:layout_marginStart="5dp"
+        app:chipSpacingHorizontal="4dp">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/Smod"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:padding="5dp"
+            android:text="Su"
+            android:textAlignment="center"
+            app:chipBackgroundColor="@drawable/compoundbutton" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/Mmod"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:padding="5dp"
+            android:text="M"
+            android:textAlignment="center"
+            app:chipBackgroundColor="@drawable/compoundbutton" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/Tmod"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:padding="5dp"
+            android:text="Tu"
+            android:textAlignment="center"
+            app:chipBackgroundColor="@drawable/compoundbutton" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/Wmod"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:padding="5dp"
+            android:text="W"
+            android:textAlignment="center"
+            app:chipBackgroundColor="@drawable/compoundbutton" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/thurmod"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:padding="5dp"
+            android:text="Th"
+            android:textAlignment="center"
+            app:chipBackgroundColor="@drawable/compoundbutton" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/Fmod"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:padding="5dp"
+            android:text="F"
+            android:textAlignment="center"
+            app:chipBackgroundColor="@drawable/compoundbutton" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/satmod"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:padding="5dp"
+            android:text="S"
+            android:textAlignment="center"
+            app:chipBackgroundColor="@drawable/compoundbutton" />
+
+    </com.google.android.material.chip.ChipGroup>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/chipfilterdialogmodify"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="15dp"
+        android:text="Set Time"
+        android:textColor="@color/colorPrimary"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+
+    <LinearLayout
+        android:id="@+id/lineartimesch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/time"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="5dp"
+        android:orientation="horizontal"
+        android:weightSum="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.50"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Start Time"
+                android:textAlignment="center"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/dialogstrTimemodify"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/chipcircle"
+                android:padding="15dp"
+                android:text="09:00 AM"
+                android:textAlignment="center"
+                android:textColor="#000000"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lineartime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.50"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="End Time"
+                android:textAlignment="center"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/dialogendTimemodify"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/chipcircle"
+                android:padding="15dp"
+                android:text="12:00 AM"
+                android:textAlignment="center"
+                android:textColor="#000000"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/updatemodify"
+        android:layout_width="180dp"
+        android:layout_height="55dp"
+        android:layout_below="@+id/lineartimesch"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/mybutton"
+        android:text="Update"
+        android:textColor="#ffffff"
+        android:textStyle="bold" />
+</RelativeLayout>

@@ -1,0 +1,50 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/backgroundcolor"
+    android:layout_width="130dp"
+    android:layout_height="270dp"
+    android:background="@drawable/advtshape">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtgrid_amt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:text="99"
+        android:textColor="#ffffff"
+        android:textSize="35sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtgrid_scheme"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/txtgrid_amt"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="15dp"
+        android:text="Monthly"
+        android:textColor="#ffffff"
+        android:textSize="25sp"
+        android:textStyle="bold" />
+
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtgrid_txt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/txtgrid_scheme"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="15dp"
+        android:text="Ucox vx pplmehdu hse tve cdf hsw"
+        android:textColor="#ffffff"
+        android:textSize="15sp" />
+
+    <RadioButton
+        android:id="@+id/radioid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/txtgrid_txt"
+        android:layout_alignParentBottom="true"
+        android:layout_marginTop="50dp" />
+
+</RelativeLayout>
