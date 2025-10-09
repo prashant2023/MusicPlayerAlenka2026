@@ -31,9 +31,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Created by love on 3/6/17.
- */
 public class PlaylistWatcher implements PlaylistLoaderListener {
     public static final int NO_PLAYLIST = 0;
     public static final int PLAYLIST_PRESENT = 1;

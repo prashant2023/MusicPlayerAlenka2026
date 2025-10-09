@@ -10,6 +10,9 @@ import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.OptIn;
+import androidx.media3.common.util.UnstableApi;
+
 import com.alenka_smartmusicplayer.R;
 import com.alenka_smartmusicplayer.activities.HomeActivity;
 import com.alenka_smartmusicplayer.models.Songs;
@@ -42,7 +45,7 @@ public class SearchAdapter extends BaseSwipeListAdapter {
         return position;
     }
 
-    @Override
+    @OptIn(markerClass = UnstableApi.class) @Override
     public ContentViewWrapper getViewAndReusable(final int i, View convertView, ViewGroup viewGroup) {
         final SearchAdapter.ViewHolder holder;
 

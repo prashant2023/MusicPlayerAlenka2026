@@ -233,7 +233,7 @@ public class LoginActivity extends Activity implements View.OnClickListener,
         LoginActivity.this.finish();
     }
 
-    @OptIn(markerClass = UnstableApi.class) private void handleCheckDeviceIdResponse(String response) {
+ @OptIn(markerClass = UnstableApi.class) private void handleCheckDeviceIdResponse(String response) {
 
         try {
             String Response = new JSONArray(response).getJSONObject(0).getString("Response");
@@ -379,7 +379,8 @@ public class LoginActivity extends Activity implements View.OnClickListener,
                     alertDialog.show();
                 } else {
                     SharedPreferenceUtil.setStringPreference(context, AlenkaMediaPreferences.TOKEN_ID, "");
-                    startActivity(new Intent(LoginActivity.this, HomeActivity.class));
+                    startActivity(new Intent(LoginActivity.this,
+                            HomeActivity.class));
                     finish();
                 }
             }

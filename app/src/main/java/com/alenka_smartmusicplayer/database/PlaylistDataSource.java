@@ -45,39 +45,32 @@ public class PlaylistDataSource {
         dbHelper.close();
     }
 
-    public Playlist createPlaylist(Playlist playlist) {
-        try {
-            ContentValues values = new ContentValues();
-            values.put(MySQLiteHelper.COLUMN_SCHID, playlist.getpSc_id());
-            values.put(MySQLiteHelper.COLUMN_SP_PLAYLIST_ID, playlist.getsplPlaylist_Id());
-            values.put(MySQLiteHelper.COLUMN_START_TIME, playlist.getStart_time());
-            values.put(MySQLiteHelper.COLUMN_END_TIME, playlist.getEnd_time());
-            values.put(MySQLiteHelper.COLUMN_SP_NAME, playlist.getsplPlaylist_Name());
-            values.put(MySQLiteHelper.COLUMN_START_TIME_IN_MILI, playlist.getStart_Time_In_Milli());
-            values.put(MySQLiteHelper.COLUMN_END_TIME_IN_MILI, playlist.getEnd_Time_In_Milli());
-            values.put(MySQLiteHelper.COLUMN_IS_SEPARATION_ACTIVE, playlist.getIsSeparatinActive());
-            values.put(MySQLiteHelper.COLUMN_IS_FADING_ACTIVE, playlist.getIsFadingActive());
-            values.put(MySQLiteHelper.COLUMN_Week_Id, playlist.getweek_id());
-            values.put(MySQLiteHelper.COLUMN_StartDate, playlist.getStart_Date());
-            values.put(MySQLiteHelper.COLUMN_EndDate, playlist.getEnd_Date());
-            values.put(MySQLiteHelper.COLUMN_PlayingType, playlist.getPlayingType());
+    public void createPlaylist(Playlist playlist) throws Exception {
+        ContentValues values = new ContentValues();
+        values.put(MySQLiteHelper.COLUMN_SCHID, playlist.getpSc_id());
+        values.put(MySQLiteHelper.COLUMN_SP_PLAYLIST_ID, playlist.getsplPlaylist_Id());
+        values.put(MySQLiteHelper.COLUMN_START_TIME, playlist.getStart_time());
+        values.put(MySQLiteHelper.COLUMN_END_TIME, playlist.getEnd_time());
+        values.put(MySQLiteHelper.COLUMN_SP_NAME, playlist.getsplPlaylist_Name());
+        values.put(MySQLiteHelper.COLUMN_START_TIME_IN_MILI, playlist.getStart_Time_In_Milli());
+        values.put(MySQLiteHelper.COLUMN_END_TIME_IN_MILI, playlist.getEnd_Time_In_Milli());
+        values.put(MySQLiteHelper.COLUMN_IS_SEPARATION_ACTIVE, playlist.getIsSeparatinActive());
+        values.put(MySQLiteHelper.COLUMN_IS_FADING_ACTIVE, playlist.getIsFadingActive());
+        values.put(MySQLiteHelper.COLUMN_Week_Id, playlist.getweek_id());
+        values.put(MySQLiteHelper.COLUMN_StartDate, playlist.getStart_Date());
+        values.put(MySQLiteHelper.COLUMN_EndDate, playlist.getEnd_Date());
+        values.put(MySQLiteHelper.COLUMN_PlayingType, playlist.getPlayingType());
 
-            long insertId = database.insert(MySQLiteHelper.TABLE_PLAYLIST, null,
-                    values);
-            Cursor cursor = database.query(MySQLiteHelper.TABLE_PLAYLIST,
-                    allColumns, MySQLiteHelper.COLUMN_ID + " = " + insertId, null,
-                    null, null, null);
+        long insertId = database.insert(MySQLiteHelper.TABLE_PLAYLIST, null,
+                values);
+        Cursor cursor = database.query(MySQLiteHelper.TABLE_PLAYLIST,
+                allColumns, MySQLiteHelper.COLUMN_ID + " = " + insertId, null,
+                null, null, null);
 
-            cursor.moveToFirst();
-            Playlist newPlaylist = cursorToPlaylist(cursor);
-            cursor.close();
+        cursor.moveToFirst();
+        Playlist newPlaylist = cursorToPlaylist(cursor);
+        cursor.close();
 
-            return newPlaylist;
-
-        } catch (Exception e) {
-            e.getCause();
-        }
-        return playlist;
     }
 
     public void deletePlaylist(Playlist playlist) {
@@ -482,7 +475,7 @@ public class PlaylistDataSource {
         return milliSec;
     }
 
-    public boolean checkifPlaylistExist(Playlist playlist) {
+    public boolean checkifPlaylistExist(Playlist playlist) throws Exception {
 
         boolean isExist = false;
         String query = "select * from " + MySQLiteHelper.TABLE_PLAYLIST +

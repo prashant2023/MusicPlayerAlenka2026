@@ -9,6 +9,9 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.OptIn;
+import androidx.media3.common.util.UnstableApi;
+
 import com.alenka_smartmusicplayer.R;
 import com.alenka_smartmusicplayer.activities.HomeActivity;
 import com.alenka_smartmusicplayer.models.Advertisements;
@@ -44,7 +47,7 @@ public class AdvExpandableAdapter extends BaseSwipeMenuExpandableListAdapter {
         return childPosition;
     }
 
-    @Override
+    @OptIn(markerClass = UnstableApi.class) @Override
     public ContentViewWrapper getGroupViewAndReUsable(int i, boolean b, View convertView, ViewGroup viewGroup) {
         if (convertView == null) {
             LayoutInflater inflater = (LayoutInflater) context

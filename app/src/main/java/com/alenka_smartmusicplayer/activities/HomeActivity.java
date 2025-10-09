@@ -182,7 +182,8 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-@UnstableApi public class HomeActivity extends AppCompatActivity implements DownloadListener, OkHttpUtil.OkHttpResponse, PlaylistWatcher.PlaylistStatusListener,
+@UnstableApi
+public class HomeActivity extends AppCompatActivity implements DownloadListener, OkHttpUtil.OkHttpResponse, PlaylistWatcher.PlaylistStatusListener,
         View.OnClickListener {
     public static final String TAG = "HomeActivity";
     private static final int VIDEO_VIEW_TAG = 1;
@@ -327,7 +328,7 @@ import okhttp3.Response;
     ImageButton btnStop, btnImghelp, btncontentmenu, btnsearch, btnpausefootersong, btnpausefooteradvt, btnpauseartistsearch, btnpausemyplaylist, btnpauseplayersetting, btpausecm, btnpausefootersearch, btnpausefootersetting, btnpausefooterplaylistgridlistpar, btnSetting, btnpausesmrtsong, btnsearchimageicononContentmenu, btnsettingimageicononContentmenu, btnpausefooterrecplaylist, btnpausefooterplaylistgridlist;
     EditText edtextSearch, edtxtplaylistname, edtxtplaylistcreatenameschd, edtsearchtags, edtadvtname, edtxtcvv, edttxtcardno;
     ImageButton btnadvtplayer, btnsettingplayer, btnplayersmrtsong, btncontentsmrtsong, btnsearchsmrtsong, btnsettingsmrtsong, btnplayersettingplayerscr, btncontentplayer, btnlistaftergridlist, btnartistlistplayer, btnmyplaylistplayer, btngridlistplayer, btnlistaftergridplayer, songsplayer, artistplayer;
-   // PlayerView simpleExoPlayer;
+    // PlayerView simpleExoPlayer;
     Playlist currentPlaylist;
     boolean isFadeInProgress;
     AdapterView.OnItemClickListener playlistClickListener = (adapterView, view, i, l) -> showDialogToPlayAnyPlaylist(i);
@@ -363,98 +364,6 @@ import okhttp3.Response;
         }
     };
     private boolean mIsBound;
-    private int cntrchkdialog = 0;
-    private int cntrchkdialogcal = 0;
-    private SwipeMenuListView lvPlaylist;
-    private ListView lvPlaylistgrid;
-    private SwipeMenuListView lvSongs;
-    private SwipeMenuListView lvschd;
-    private SwipeMenuListView lvschdview;
-    private SwipeMenuListView lvSongsSmrt;
-    private ListView lvSmartPlaylist;
-    private Alphabetik alphabetik, alphabeticSearch, alphabetSmartsongs;
-    private SwipeMenuListView lvSearch;
-    private PlaylistAdapter playlistAdapter;
-    private RecyclerView mRecyclerView;
-    private RecyclerView mRecyclerViewTagsSearch;
-    private RecyclerView.Adapter mAdapter;
-    private ArrayList mModelList;
-    private RadioGroup rbcustompry;
-    private ArrayList mModelListtag;
-    private SongAdapter songAdapter;
-    private SmartplaylistSongAdapter smartsongAdapter;
-    private AdvExpandableAdapter expadvListAdapter;
-
-    private UnScheduleAdsAdapter unScheduleAdsAdapter;
-    private ArtistExpandableAdapter expArtistListAdapter;
-    private SearchAdapter searchAdapter;
-    private Spinner spinnerfrGenre, spinnerfrPlaylist, spinnerfrschd, spinnerfrviewschd, spinnerfrMonth, spinnerfrYear, spinnerfrcurrency, spinnerfrassignschd;
-    private Spinner spinnerfradvtmode, spinnerfradvttype, spinnerfrlang;
-    private ChipGroup voiceChipGroup;
-    private ChipGroup playtypeSelChip;
-    private ChipGroup temposChipGroup;
-    private ChipGroup stopmusictimeradhan, startmusicafterstop;
-    private int currentlyPlayingSongAtIndex = 0;
-    private int deletePlayingSongAtIndex = 0;
-    private int deletePlayingAdvttAtIndex = 0;
-    private VideoView videoView;
-    private int value = 0;
-    private PlaylistWatcher alarm;
-    private boolean doubleBackToExitPressedOnce;
-    private String strtimeplaylist = "12:00 Am";
-    private String endtimeplaylist = "11:59 Pm";
-    private String strtimeplaylistmodify = "12:00 Am";
-    private String endtimeplaylistmodify = "11:59 Pm";
-    private String strtimeadv = "";
-    private String strtimeadvdate = "";
-    private String endtimeadvdate = "";
-    private int buttchk = 0;
-    private String genreidtosend = "";
-    private String selplaylist = "";
-    private String seladvmode = "";
-    private String seladvtype = "";
-    private int ctrselschd = 0;
-    private String selschd = "";
-    private String selschdview = "";
-    private String selschdtoken = "";
-    private String selDaysSchd = "";
-    private String selDaysSchdadv = "";
-    private String chipfrprayertime = "";
-    private String chipfrmusicstoptime = "";
-    private String chipgrpsel = "";
-    private String playtypegrpsel = "";
-    private String temposgrpsel = "";
-    private int countOfTotalSongsToBeDownloaded = 0;
-    private int playNextSongIndex = -1;
-
-    private final BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-
-            try {
-                if (intent != null) {
-
-                    boolean shouldPlaylistChange = intent.getBooleanExtra(Constants.ALARM_PLAYLIST_CHANGED, false);
-
-                    if (shouldPlaylistChange) {
-                        // Stop the current playlist and start new playlist.
-                        switchPlaylist();
-                    } else {
-
-                        int playlistStatus = intent.getIntExtra(Constants.ALARM_ACTION, -12);
-
-                        if (playlistStatus == 0 || playlistStatus == 1) {
-                            onPlaylistTimeChanged(playlistStatus);
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
-        }
-    };
-
     private final BroadcastReceiver networkChangeReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -500,7 +409,95 @@ import okhttp3.Response;
             }
         }
     };
+    private int cntrchkdialog = 0;
+    private int cntrchkdialogcal = 0;
+    private SwipeMenuListView lvPlaylist;
+    private ListView lvPlaylistgrid;
+    private SwipeMenuListView lvSongs;
+    private SwipeMenuListView lvschd;
+    private SwipeMenuListView lvschdview;
+    private SwipeMenuListView lvSongsSmrt;
+    private ListView lvSmartPlaylist;
+    private Alphabetik alphabetik, alphabeticSearch, alphabetSmartsongs;
+    private SwipeMenuListView lvSearch;
+    private PlaylistAdapter playlistAdapter;
+    private RecyclerView mRecyclerView;
+    private RecyclerView mRecyclerViewTagsSearch;
+    private RecyclerView.Adapter mAdapter;
+    private ArrayList mModelList;
+    private RadioGroup rbcustompry;
+    private ArrayList mModelListtag;
+    private SongAdapter songAdapter;
+    private SmartplaylistSongAdapter smartsongAdapter;
+    private AdvExpandableAdapter expadvListAdapter;
+    private UnScheduleAdsAdapter unScheduleAdsAdapter;
+    private ArtistExpandableAdapter expArtistListAdapter;
+    private SearchAdapter searchAdapter;
+    private Spinner spinnerfrGenre, spinnerfrPlaylist, spinnerfrschd, spinnerfrviewschd, spinnerfrMonth, spinnerfrYear, spinnerfrcurrency, spinnerfrassignschd;
+    private Spinner spinnerfradvtmode, spinnerfradvttype, spinnerfrlang;
+    private ChipGroup voiceChipGroup;
+    private ChipGroup playtypeSelChip;
+    private ChipGroup temposChipGroup;
+    private ChipGroup stopmusictimeradhan, startmusicafterstop;
+    private int currentlyPlayingSongAtIndex = 0;
+    private int deletePlayingSongAtIndex = 0;
+    private int deletePlayingAdvttAtIndex = 0;
+    private VideoView videoView;
+    private final BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
 
+            try {
+                if (intent != null) {
+
+                    boolean shouldPlaylistChange = intent.getBooleanExtra(Constants.ALARM_PLAYLIST_CHANGED, false);
+
+                    if (shouldPlaylistChange) {
+                        // Stop the current playlist and start new playlist.
+                        switchPlaylist();
+                    } else {
+
+                        int playlistStatus = intent.getIntExtra(Constants.ALARM_ACTION, -12);
+
+                        if (playlistStatus == 0 || playlistStatus == 1) {
+                            onPlaylistTimeChanged(playlistStatus);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+        }
+    };
+    private int value = 0;
+    private PlaylistWatcher alarm;
+    private boolean doubleBackToExitPressedOnce;
+    private String strtimeplaylist = "12:00 Am";
+    private String endtimeplaylist = "11:59 Pm";
+    private String strtimeplaylistmodify = "12:00 Am";
+    private String endtimeplaylistmodify = "11:59 Pm";
+    private String strtimeadv = "";
+    private String strtimeadvdate = "";
+    private String endtimeadvdate = "";
+    private int buttchk = 0;
+    private String genreidtosend = "";
+    private String selplaylist = "";
+    private String seladvmode = "";
+    private String seladvtype = "";
+    private int ctrselschd = 0;
+    private String selschd = "";
+    private String selschdview = "";
+    private String selschdtoken = "";
+    private String selDaysSchd = "";
+    private String selDaysSchdadv = "";
+    private String chipfrprayertime = "";
+    private String chipfrmusicstoptime = "";
+    private String chipgrpsel = "";
+    private String playtypegrpsel = "";
+    private String temposgrpsel = "";
+    private int countOfTotalSongsToBeDownloaded = 0;
+    private int playNextSongIndex = -1;
     OnPreparedListener videoViewPreparedListener = new OnPreparedListener() {
         @Override
         public void onPrepared() {
@@ -578,7 +575,7 @@ import okhttp3.Response;
                     }
                 }
 
-                if (arrAdvertisementsSong !=null && !arrAdvertisementsSong.isEmpty() && !isAtPlayOnce && advertisementTypeSong.equals("1")) {
+                if (arrAdvertisementsSong != null && !arrAdvertisementsSong.isEmpty() && !isAtPlayOnce && advertisementTypeSong.equals("1")) {
                     Toast.makeText(HomeActivity.this, "Counter==>" + PlaylistWatcher.PLAY_AD_AFTER_SONGS_COUNTER, Toast.LENGTH_SHORT).show();
 
                     Log.e("Data", "PLAY_AD_AFTER_SONGS_COUNTER: " + PlaylistWatcher.PLAY_AD_AFTER_SONGS_COUNTER);
@@ -1098,7 +1095,7 @@ import okhttp3.Response;
         btnartistSrch.setOnClickListener(this);
         btnpaynow.setOnClickListener(this);
         btnaddtoplaylist.setOnClickListener(this);
-       // simpleExoPlayer = findViewById(R.id.simpleExoPlayer);
+        // simpleExoPlayer = findViewById(R.id.simpleExoPlayer);
     }
 
     @Override
@@ -1213,7 +1210,7 @@ import okhttp3.Response;
             //   playlistAdapter.notifyDataSetChanged();
             pbProcessing.setProgress((int) value);
             /*When a song is being downloaded its progress is shown here.*/
-           // Log.e("Download Status", "" + value);
+            // Log.e("Download Status", "" + value);
             txtDownload.setVisibility(View.VISIBLE);
             //txtFileWriter.setText("Copying song " + currentSong + " of " + totalSongs);
         });
@@ -3158,7 +3155,7 @@ import okhttp3.Response;
             final File fileprayer = new File(filePath);
             if (fileprayer.exists()) {
                 prayerfilepath = filePath;
-            //    Toast.makeText(HomeActivity.this, " ", Toast.LENGTH_SHORT).show();
+                //    Toast.makeText(HomeActivity.this, " ", Toast.LENGTH_SHORT).show();
 
             } else {
                 Ion.with(HomeActivity.this).load(fileURL).progress((downloaded, total) -> {
@@ -3169,7 +3166,7 @@ import okhttp3.Response;
                         percentage = 1;
                     }
 
-                  //  Log.e("Song downloaded", percentage + "%");
+                    //  Log.e("Song downloaded", percentage + "%");
                 }).write(new File(filePath)).setCallback((e, result) -> {
 
                     if (e != null) {
@@ -3250,47 +3247,50 @@ import okhttp3.Response;
         Handler mHandler = new Handler(getMainLooper());
 
         mHandler.post(() -> {
-            txtSongTitle.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtSongArtist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtSongTitleinList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtArtistTitleinList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtPreSongArtistinplayList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtPreSongTitleinplayList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtSongTitleinplayList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtsongstitlesmrtsong.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtartisttitlesmrtsong.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtArtistTitleinplayList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtArtistTitlesearchartist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtSongTitlesearchartist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtSongTitleinplayListGrid.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtArtistTitleinplayListGrid.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtSongTitleinplayListGridtolist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtArtistTitleinplayListGridtolist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtSongTitleadvt.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtArtistTitleadvt.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtSongTitlesearch.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtArtistTitlesearch.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtSongTitlesetting.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtArtistTitlesetting.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txttitleplayersetting.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtartistplayersetting.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
-            txtSongTitlecm.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
-            txtArtistTitlecm.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+            //RR 30 June Check
+            if (arrSongs != null && !arrSongs.isEmpty()) {
+                txtSongTitle.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtSongArtist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtSongTitleinList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtArtistTitleinList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtPreSongArtistinplayList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtPreSongTitleinplayList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtSongTitleinplayList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtsongstitlesmrtsong.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtartisttitlesmrtsong.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtArtistTitleinplayList.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtArtistTitlesearchartist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtSongTitlesearchartist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtSongTitleinplayListGrid.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtArtistTitleinplayListGrid.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtSongTitleinplayListGridtolist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtArtistTitleinplayListGridtolist.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtSongTitleadvt.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtArtistTitleadvt.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtSongTitlesearch.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtArtistTitlesearch.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtSongTitlesetting.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtArtistTitlesetting.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txttitleplayersetting.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtartistplayersetting.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
+                txtSongTitlecm.setText(arrSongs.get(currentlyPlayingSongAtIndex).getTitle());
+                txtArtistTitlecm.setText(arrSongs.get(currentlyPlayingSongAtIndex).getAr_Name());
 
-            if (arrSongs.size() - 1 > currentlyPlayingSongAtIndex) {
-                NextxtSongTitle.setText(arrSongs.get(currentlyPlayingSongAtIndex + 1).getTitle());
-                NexttxtSongArtist.setText(arrSongs.get(currentlyPlayingSongAtIndex + 1).getAr_Name());
-                NexttxtSongTime.setText(arrSongs.get(currentlyPlayingSongAtIndex + 1).getT_Time());
+                if (arrSongs.size() - 1 > currentlyPlayingSongAtIndex) {
+                    NextxtSongTitle.setText(arrSongs.get(currentlyPlayingSongAtIndex + 1).getTitle());
+                    NexttxtSongArtist.setText(arrSongs.get(currentlyPlayingSongAtIndex + 1).getAr_Name());
+                    NexttxtSongTime.setText(arrSongs.get(currentlyPlayingSongAtIndex + 1).getT_Time());
 
-            } else {
-                NextxtSongTitle.setText(arrSongs.get(0).getTitle());
-                NexttxtSongArtist.setText(arrSongs.get(0).getAr_Name());
-                NexttxtSongTime.setText(arrSongs.get(0).getT_Time());
+                } else {
+                    NextxtSongTitle.setText(arrSongs.get(0).getTitle());
+                    NexttxtSongArtist.setText(arrSongs.get(0).getAr_Name());
+                    NexttxtSongTime.setText(arrSongs.get(0).getT_Time());
 
+                }
+                Starttag = 2;
+                setVideoPath(arrSongs.get(currentlyPlayingSongAtIndex).getSongPath());
+                sendStatusOfWeb();
             }
-            Starttag = 2;
-            setVideoPath(arrSongs.get(currentlyPlayingSongAtIndex).getSongPath());
-            sendStatusOfWeb();
         });
     }
 
@@ -3521,7 +3521,7 @@ import okhttp3.Response;
 
     @OptIn(markerClass = UnstableApi.class)
     private void setVideoPath1(String path) {
-    // Use Uri.fromFile instead of FileProvider for internal files
+        // Use Uri.fromFile instead of FileProvider for internal files
         path = "https:\\/\\/api.alenkamedia.com\\/mp3files\\/199344.mp3";
         Uri fileUri = Uri.fromFile(new File(path));
         Log.e("AudioPlay", "Playing audio from URI: " + fileUri);
@@ -3579,7 +3579,7 @@ import okhttp3.Response;
             LoadControl loadControl = new DefaultLoadControl();
             SimpleExoPlayer player = ExoPlayerFactory.newSimpleInstance(this, trackSelector, loadControl);
 */
-           // path = "https:\\/\\/api.alenkamedia.com\\/mp3files\\/199344.mp3";
+            // path = "https:\\/\\/api.alenkamedia.com\\/mp3files\\/199344.mp3";
 
             // Initialize the Bandwidth Meter using the new Builder approach
             BandwidthMeter bandwidthMeter = new DefaultBandwidthMeter.Builder(this).build();
@@ -3591,29 +3591,29 @@ import okhttp3.Response;
             LoadControl loadControl = new DefaultLoadControl();
 
 // Create the ExoPlayer instance using the new ExoPlayer.Builder
-          //  ExoPlayer player = new ExoPlayer.Builder(this)
-                    //.setTrackSelector(trackSelector)
-                    //.setBandwidthMeter(bandwidthMeter)
-                   // .setLoadControl(loadControl)
-                 //   .build();
+            //  ExoPlayer player = new ExoPlayer.Builder(this)
+            //.setTrackSelector(trackSelector)
+            //.setBandwidthMeter(bandwidthMeter)
+            // .setLoadControl(loadControl)
+            //   .build();
 
-           // simpleExoPlayer.setPlayer(player);
+            // simpleExoPlayer.setPlayer(player);
            /* DataSource.Factory dataSourceFactory = new EncryptedFileDataSourceFactory(decipher, secretKeySpec, null,
                     bandwidthMeter);
             ExtractorsFactory extractorsFactory = new DefaultExtractorsFactory();*/
             try {
-                Log.e("Path","Song path: " +path);
-               // Uri mediaUri = Uri.fromFile(new File(path));//Uri.parse(path);
+                Log.e("Path", "Song path: " + path);
+                // Uri mediaUri = Uri.fromFile(new File(path));//Uri.parse(path);
                 Uri fileUri = Uri.parse("file://" + path);
-                Log.e("Path","Song path uri: " +fileUri);
+                Log.e("Path", "Song path uri: " + fileUri);
                 MediaItem mediaItem = new MediaItem.Builder()
                         .setUri(fileUri)
                         .setMimeType(MimeTypes.AUDIO_MPEG)   // Adjust the MIME type if necessary
                         .build();
 
                 //  Uri uri = Uri.fromFile(new File(path));
-              //  MediaSource videoSource = new ExtractorMediaSource(uri, dataSourceFactory, extractorsFactory, null, null);
-              //  videoView.setVideoURI(uri, videoSource);
+                //  MediaSource videoSource = new ExtractorMediaSource(uri, dataSourceFactory, extractorsFactory, null, null);
+                //  videoView.setVideoURI(uri, videoSource);
                /* DefaultExtractorsFactory dataSourceFactory = new DefaultExtractorsFactory()
                         .setMp3ExtractorFlags(0);*/
 
@@ -3636,18 +3636,18 @@ import okhttp3.Response;
                         extractorsFactory
                 ).createMediaSource(MediaItem.fromUri(Uri.parse(path)));
 
-               // Uri fileUri1= Uri.fromFile(new File(path));
+                // Uri fileUri1= Uri.fromFile(new File(path));
                 ExoPlayer player = new ExoPlayer.Builder(this)
                         .setTrackSelector(trackSelector)
-                .setBandwidthMeter(bandwidthMeter)
-                 .setLoadControl(loadControl)
-                 .build();
+                        .setBandwidthMeter(bandwidthMeter)
+                        .setLoadControl(loadControl)
+                        .build();
                 player.setMediaSource(mediaSource);
-               // player.prepare();
-             //   player.play();
+                // player.prepare();
+                //   player.play();
                 videoView.setMedia(Uri.parse(path));
-               // videoView.setMedia(fileUri1);
-              //  simpleExoPlayer.setPlayer(player);
+                // videoView.setMedia(fileUri1);
+                //  simpleExoPlayer.setPlayer(player);
                 videoView.start();
 
                 player.addListener(new Player.Listener() {
@@ -3701,12 +3701,12 @@ import okhttp3.Response;
             ExtractorsFactory extractorsFactory = new DefaultExtractorsFactory();
             try {
                 Uri uri = Uri.parse(path);
-             //   MediaSource videoSource = new ExtractorMediaSource(uri, dataSourceFactory, extractorsFactory, null, null);
+                //   MediaSource videoSource = new ExtractorMediaSource(uri, dataSourceFactory, extractorsFactory, null, null);
                 ProgressiveMediaSource videoSource = new ProgressiveMediaSource.Factory(dataSourceFactory)
-                      //  .setExtractorsFactory(new DefaultExtractorsFactory())
+                        //  .setExtractorsFactory(new DefaultExtractorsFactory())
                         .createMediaSource(MediaItem.fromUri(uri));
 
-                videoView.setMedia( videoSource);
+                videoView.setMedia(videoSource);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -4657,7 +4657,7 @@ import okhttp3.Response;
     public void onResponse(String response, int tag) {
         if (response == null || response.equals("") || response.length() < 1) {
             Utilities.showToast(HomeActivity.this, "Empty response for player statuses");
-          //  Utilities.showToast(HomeActivity.this, String.valueOf(tag));
+            //  Utilities.showToast(HomeActivity.this, String.valueOf(tag));
         } else {
             switch (tag) {
 
@@ -4753,6 +4753,7 @@ import okhttp3.Response;
                     }
                 }
                 break;
+
 
                 case Constants.GetAssignSchdToken_TAG: {
                     if (response != null) {
@@ -5200,7 +5201,8 @@ import okhttp3.Response;
         });
     }
 
-    @OptIn(markerClass = UnstableApi.class) @Override
+    @OptIn(markerClass = UnstableApi.class)
+    @Override
     public void onClick(View view) {
         switch (view.getId()) {
 
@@ -6059,7 +6061,7 @@ import okhttp3.Response;
                     playSelectedSong(tag);
                     songsActivity.setVisibility(View.INVISIBLE);
                     player_bar.setVisibility(View.VISIBLE);
-                }else if (smartsongsActivity.getVisibility() == View.VISIBLE) {
+                } else if (smartsongsActivity.getVisibility() == View.VISIBLE) {
                     playSelectedSong(tag);
                     smartsongsActivity.setVisibility(View.INVISIBLE);
                     player_bar.setVisibility(View.VISIBLE);
@@ -7704,7 +7706,52 @@ import okhttp3.Response;
         }
     }
 
-    PlaylistLoaderListener playlistLoaderListener = new PlaylistLoaderListener() {
+    public void getTitlesForSmrtPlayList(String response) {
+        try {
+            txtassignsmartplaylist.setVisibility(View.VISIBLE);
+            smartsongsActivity.setVisibility(View.VISIBLE);
+            txtplaylistnameuniv.setText(arrsubsmartplaylist.get(gblposition).getsplPlaylist_Name());
+            predefinetypeaftergridlist.setVisibility(View.INVISIBLE);
+            if (response.equals("[]")) {
+                lvSongsSmrt.setVisibility(View.INVISIBLE);
+                return;
+            }
+            JSONArray jsonArray = new JSONArray(response);
+            arrsmrttitle.clear();
+            if (jsonArray != null && jsonArray.length() > 0) {
+
+                for (int i = 0; i < jsonArray.length(); i++) {
+                    JSONObject jsonObject = jsonArray.getJSONObject(i);
+                    Songs modal = new Songs();
+                    modal.setAlbum_ID(jsonObject.getString("AlbumID"));
+                    modal.setArtist_ID(jsonObject.getString("ArtistID"));
+                    modal.setTitle(jsonObject.getString("Title"));
+                    modal.setTitle_Url(jsonObject.getString("TitleUrl"));
+                    modal.setAl_Name(jsonObject.getString("alName"));
+                    modal.setIs_Downloaded(0);
+                    modal.setAr_Name(jsonObject.getString("arName"));
+                    modal.setSpl_PlaylistId(jsonObject.getString("splPlaylistId"));
+                    modal.setT_Time(jsonObject.getString("tTime"));
+                    modal.setTitle_Id(jsonObject.getString("titleId"));
+                    modal.setSerialNo(jsonObject.getLong("srno"));
+                    arrsmrttitle.add(modal);
+                }
+
+                if (arrsmrttitle.size() > 0) {
+                    lvSongsSmrt.setVisibility(View.VISIBLE);
+                    sortAlphabetically(arrsmrttitle);
+                    smartsongAdapter = new SmartplaylistSongAdapter(HomeActivity.this, arrsmrttitle);
+                    lvSongsSmrt.setAdapter(smartsongAdapter);
+                    lvSongsSmrt.deferNotifyDataSetChanged();
+
+                } else {
+                    lvSongsSmrt.setVisibility(View.INVISIBLE);
+                }
+            }
+        } catch (Exception e) {
+            e.getCause();
+        }
+    }    PlaylistLoaderListener playlistLoaderListener = new PlaylistLoaderListener() {
         @Override
         public void startedGettingPlaylist() {
 
@@ -7751,53 +7798,6 @@ import okhttp3.Response;
             AlenkaMedia.getInstance().isUpdateInProgress = false;
         }
     };
-
-    public void getTitlesForSmrtPlayList(String response) {
-        try {
-            txtassignsmartplaylist.setVisibility(View.VISIBLE);
-            smartsongsActivity.setVisibility(View.VISIBLE);
-            txtplaylistnameuniv.setText(arrsubsmartplaylist.get(gblposition).getsplPlaylist_Name());
-            predefinetypeaftergridlist.setVisibility(View.INVISIBLE);
-            if (response.equals("[]")) {
-                lvSongsSmrt.setVisibility(View.INVISIBLE);
-                return;
-            }
-            JSONArray jsonArray = new JSONArray(response);
-            arrsmrttitle.clear();
-            if (jsonArray != null && jsonArray.length() > 0) {
-
-                for (int i = 0; i < jsonArray.length(); i++) {
-                    JSONObject jsonObject = jsonArray.getJSONObject(i);
-                    Songs modal = new Songs();
-                    modal.setAlbum_ID(jsonObject.getString("AlbumID"));
-                    modal.setArtist_ID(jsonObject.getString("ArtistID"));
-                    modal.setTitle(jsonObject.getString("Title"));
-                    modal.setTitle_Url(jsonObject.getString("TitleUrl"));
-                    modal.setAl_Name(jsonObject.getString("alName"));
-                    modal.setIs_Downloaded(0);
-                    modal.setAr_Name(jsonObject.getString("arName"));
-                    modal.setSpl_PlaylistId(jsonObject.getString("splPlaylistId"));
-                    modal.setT_Time(jsonObject.getString("tTime"));
-                    modal.setTitle_Id(jsonObject.getString("titleId"));
-                    modal.setSerialNo(jsonObject.getLong("srno"));
-                    arrsmrttitle.add(modal);
-                }
-
-                if (arrsmrttitle.size() > 0) {
-                    lvSongsSmrt.setVisibility(View.VISIBLE);
-                    sortAlphabetically(arrsmrttitle);
-                    smartsongAdapter = new SmartplaylistSongAdapter(HomeActivity.this, arrsmrttitle);
-                    lvSongsSmrt.setAdapter(smartsongAdapter);
-                    lvSongsSmrt.deferNotifyDataSetChanged();
-
-                } else {
-                    lvSongsSmrt.setVisibility(View.INVISIBLE);
-                }
-            }
-        } catch (Exception e) {
-            e.getCause();
-        }
-    }
 
     public void getTitlesFromPlayList(String response) {
         try {
@@ -7958,4 +7958,6 @@ import okhttp3.Response;
             return null;
         }
     }
+
+
 }

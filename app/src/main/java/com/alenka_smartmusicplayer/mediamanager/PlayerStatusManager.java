@@ -3,6 +3,9 @@ package com.alenka_smartmusicplayer.mediamanager;
 import android.content.Context;
 import android.util.Log;
 
+import androidx.annotation.OptIn;
+import androidx.media3.common.util.UnstableApi;
+
 import com.alenka_smartmusicplayer.BuildConfig;
 import com.alenka_smartmusicplayer.activities.HomeActivity;
 import com.alenka_smartmusicplayer.api_manager.OkHttpUtil;
@@ -431,7 +434,7 @@ public class PlayerStatusManager implements OkHttpUtil.OkHttpResponse {
         }
     }
 
-    private void handleUpdatedSongsResponse(String response) {
+    @OptIn(markerClass = UnstableApi.class) private void handleUpdatedSongsResponse(String response) {
 
         try {
             String Response = new JSONArray(response).getJSONObject(0).getString("Response");

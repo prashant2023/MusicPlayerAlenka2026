@@ -451,6 +451,8 @@ public class PlaylistManager implements OkHttpUtil.OkHttpResponse {
                 Utilities.showToast(context, "Json Err");
             }
             e.printStackTrace();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         } finally {
             int u = schIdArrayList.size();
             playlistDataSource.close();
@@ -563,6 +565,12 @@ public class PlaylistManager implements OkHttpUtil.OkHttpResponse {
 
         } catch (Exception e) {
             e.printStackTrace();
+
+
+
+
+
+
             Utilities.showToast(this.context, e.getCause().toString());
         } finally {
             songsDataSource.close();

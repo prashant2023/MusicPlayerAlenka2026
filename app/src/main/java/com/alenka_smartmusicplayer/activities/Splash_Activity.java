@@ -55,7 +55,6 @@ public class Splash_Activity extends Activity implements ConnectivityReceiver.Co
         OkHttpUtil.OkHttpResponse, PlaylistLoaderListener {
 
     private static final String TAG = "Splash Activity";
-    private static final String ACTION_USB_PERMISSION = "com.alenka_smartmusicplayer.list_usb_otg.USB_PERMISSION";
     private final int SPLASH_DISPLAY_LENGTH = 2000;
     Context context = Splash_Activity.this;
     TextView txtTokenId, txtCurrentTask;
@@ -341,6 +340,7 @@ public class Splash_Activity extends Activity implements ConnectivityReceiver.Co
         progress.setVisibility(View.VISIBLE);
         txtCurrentTask.setText("Checking device ID");
         JSONObject json = new JSONObject();
+        Log.e("Device Id",Utilities.getDeviceID(context));
 
         try {
             json.put("DeviceId", Utilities.getDeviceID(context));

@@ -5,7 +5,7 @@
     android:layout_gravity="center"
     android:background="@drawable/mypopup"
     android:gravity="center_horizontal"
-    android:orientation="vertical"
+    android:orientation="horizontal"
     android:padding="5dp">
 
     <LinearLayout
