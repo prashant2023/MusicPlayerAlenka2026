@@ -1,21 +1,22 @@
 {
   "project_info": {
-    "project_number": "536962505653",
-    "project_id": "alenkasmartmusicplayer",
-    "storage_bucket": "alenkasmartmusicplayer.firebasestorage.app"
+    "project_number": "956271453942",
+    "firebase_url": "https://alenkamediaplayerwebnotify.firebaseio.com",
+    "project_id": "alenkamediaplayerwebnotify",
+    "storage_bucket": "alenkamediaplayerwebnotify.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:536962505653:android:5158b95decd0b045a9d7fc",
+        "mobilesdk_app_id": "1:956271453942:android:4dbbf3fd74bfafd5",
         "android_client_info": {
-          "package_name": "com.alenka_smartmusicplayer"
+          "package_name": "com.alenkasmartaudioplayer"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAy4vSX-cpZRUCGFtSu6LxTBnOBhgDXdFw"
+          "current_key": "AIzaSyA-VLDWY3Mo6MVUYpAzHT0K-4OEsfbooiM"
         }
       ],
       "services": {

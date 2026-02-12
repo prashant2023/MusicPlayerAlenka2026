@@ -7,7 +7,7 @@
     android:background="#ffffff"
     android:gravity="center"
     android:orientation="vertical"
-    tools:context="com.alenka_smartmusicplayer.activities.Splash_Activity">
+    tools:context="com.alenkasmartaudioplayer.activities.Splash_Activity">
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/imgID"
@@ -15,7 +15,7 @@
         android:layout_height="190dp"
         android:contentDescription="@string/blank"
         android:scaleType="fitXY"
-        android:src="@drawable/logo5" />
+        android:src="@drawable/logoupd" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/txtAlenkaMusic"
@@ -68,7 +68,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="10dp"
-        android:text="Version 4.4"
+        android:text="Version 3.33"
         android:textColor="@color/colorPrimaryDark"
         android:textSize="15sp" />
 

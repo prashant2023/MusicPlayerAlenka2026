@@ -62,16 +62,6 @@
                 android:dividerHeight="0.4dp"
                 android:scrollbarStyle="outsideOverlay" />
 
-            <com.alphabetik.Alphabetik
-                android:id="@+id/alphSectionIndex"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="0dp"
-                android:layout_weight="0.05"
-                android:padding="3dp"
-                app:fontSize="14sp"
-                app:itemsColor="@color/colorPrimaryDark" />
 
         </LinearLayout>
 

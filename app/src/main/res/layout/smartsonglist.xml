@@ -85,17 +85,6 @@
                 android:layout_height="match_parent"
                 android:layout_weight="0.05">
 
-
-                <com.alphabetik.Alphabetik
-                    android:id="@+id/alphSectionIndexSmartsongs"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginEnd="0dp"
-                    android:padding="3dp"
-                    app:fontSize="14sp"
-                    app:itemsColor="@color/colorPrimaryDark" />
-
             </LinearLayout>
         </LinearLayout>
 
