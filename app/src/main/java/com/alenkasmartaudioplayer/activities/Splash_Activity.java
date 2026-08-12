@@ -241,7 +241,7 @@ public class Splash_Activity extends Activity implements ConnectivityReceiver.Co
             }
             if(sessionId.equals("123")) {
 
-                new CountDownTimer(120000, 1000) {
+                new CountDownTimer(7000, 1000) {
 
                     public void onTick(long millisUntilFinished) {
                     }

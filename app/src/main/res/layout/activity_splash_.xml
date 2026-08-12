@@ -68,7 +68,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="10dp"
-        android:text="Version 3.33"
+        android:text="Version 3.34"
         android:textColor="@color/colorPrimaryDark"
         android:textSize="15sp" />
 

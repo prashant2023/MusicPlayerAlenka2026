@@ -101,6 +101,13 @@ public class Constants { //bhai given = 114000 - 50000(share) = 64000 - 8000(dai
     public static final int Update_ViewSchd_Tag = 37;
     public static final String UpdatePrayerSchd = SERVER + "UpdatePrayerTiming";//playlist id
     public static final int Update_PrySchd_Tag = 38;
+
+    public static final String UpdateApkServer = SERVER + "UpdatePrayerTiming";//playlist id
+    public static final int Update_ApkServer_Tag = 41;
+
+    public static final String Tasklog = SERVER + "PlayerTaskLog";//playlist id
+    public static final int Tasklog_tag = 42;
+
     public static final String TOKEN_ID = "token_no";
     public static final String ROOT_FOLDER = "AlenkaMedia";
     public static final String ADVERTISEMENT_FOLDER = "Advertisements";

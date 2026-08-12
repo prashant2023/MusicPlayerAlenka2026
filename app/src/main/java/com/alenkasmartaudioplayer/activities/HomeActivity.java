@@ -6,6 +6,7 @@ import static java.security.AccessController.getContext;
 
 import android.app.ActivityManager;
 import android.app.Dialog;
+import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -31,7 +32,6 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.AdapterView;
@@ -60,6 +60,7 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
@@ -127,12 +128,9 @@ import com.alenkasmartaudioplayer.utils.MediaPlayerUtils;
 import com.alenkasmartaudioplayer.utils.SharedPreferenceUtil;
 import com.alenkasmartaudioplayer.utils.Utilities;
 //import com.alphabetik.Alphabetik;
-import com.baoyz.expandablelistview.SwipeMenuExpandableCreator;
-import com.baoyz.expandablelistview.SwipeMenuExpandableListView;
-import com.baoyz.swipemenulistview.SwipeMenu;
-import com.baoyz.swipemenulistview.SwipeMenuCreator;
-import com.baoyz.swipemenulistview.SwipeMenuItem;
-import com.baoyz.swipemenulistview.SwipeMenuListView;
+//import com.baoyz.expandablelistview.SwipeMenuExpandableCreator;
+//import com.baoyz.expandablelistview.SwipeMenuExpandableListView;
+
 import com.devbrackets.android.exomedia.core.video.scale.ScaleType;
 import com.devbrackets.android.exomedia.listener.OnCompletionListener;
 import com.devbrackets.android.exomedia.listener.OnPreparedListener;
@@ -147,6 +145,7 @@ import com.koushikdutta.ion.Ion;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.DataOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -155,7 +154,6 @@ import java.text.DateFormatSymbols;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -282,8 +280,8 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
     ArrayList<Advertisements> expAdvList;
     ArrayList<UnScheduledAdvertisements> arrUnScheduled;
     Map<String, List<String>> contentmenuCollection;
-    SwipeMenuExpandableListView expArtist;
-    SwipeMenuExpandableListView advdisp;
+    ExpandableListView expArtist;
+    ExpandableListView advdisp;
     ExpandableListView contentmenuexpListView;
     IntentFilter intentFilter;
     IntentFilter intentConnectivity;
@@ -376,6 +374,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         }
     };
     private boolean mIsBound;
+
     private final BroadcastReceiver networkChangeReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -422,15 +421,15 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
     };
     private int cntrchkdialog = 0;
     private int cntrchkdialogcal = 0;
-    private SwipeMenuListView lvPlaylist;
+    private ListView lvPlaylist;
     private ListView lvPlaylistgrid;
-    private SwipeMenuListView lvSongs;
-    private SwipeMenuListView lvschd;
-    private SwipeMenuListView lvschdview;
-    private SwipeMenuListView lvSongsSmrt;
+    private ListView lvSongs;
+    private ListView lvschd;
+    private ListView lvschdview;
+    private ListView lvSongsSmrt;
     private ListView lvSmartPlaylist;
    // private Alphabetik alphabetik, alphabeticSearch, alphabetSmartsongs;
-    private SwipeMenuListView lvSearch;
+    private ListView lvSearch;
     private PlaylistAdapter playlistAdapter;
     private RecyclerView mRecyclerView;
     private RecyclerView mRecyclerViewTagsSearch;
@@ -717,10 +716,6 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         }
 
     };
-
-    public static HomeActivity getInstance() {
-        return hm;
-    }
 
     public static boolean deleteDir(File dir) {
         if (dir != null && dir.isDirectory()) {
@@ -1328,6 +1323,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
                 for (int i = 0; i < r; i++) {
                     lvPlaylist.getAdapter().getView(i, lvPlaylist.getChildAt(i), lvPlaylist);
                 }
+                //insertTasklog("Download Completed");
             }
             //   if (playlistAdapter != null)
             playlistAdapter.notifyDataSetChanged();
@@ -1367,6 +1363,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         if (shouldPlay) {
             if (!videoView.isPlaying()) {
                 getPlaylistsForCurrentTime();
+                insertTasklog("Playlist Starting");
                 return;
             }
         } else {
@@ -1391,7 +1388,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         handler.post(() -> {
             // PlaylistWatcher.PLAY_AD_AFTER_SONGS_COUNTER = 0;
             alarm.setAdvertisements();
-            //expAdvertisement();
+           // expAdvertisement();
             if (layoutProgress.getVisibility() == View.VISIBLE) {
                 layoutProgress.setVisibility(View.GONE);
             }
@@ -1444,6 +1441,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
                 }
 
             }
+
             if (advTypeSong.equals("1")) {
                 if(arrAdvertisementsSong.isEmpty()) {
                     arrAdvertisementsSong.add(advertisements);
@@ -1461,6 +1459,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
                 arrAdvertisementsFixed.add(advertisements);
                 filterAds();
             }
+            fetchexpAdvertisement();
         }
 
         unScheduledAds();
@@ -1506,7 +1505,6 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
 
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -1520,19 +1518,19 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         registerReceiver(broadcastReceiver, intentFilter, Context.RECEIVER_NOT_EXPORTED);
         intentConnectivity = new IntentFilter(Constants.CONNECTIVITY_CHANGED);
         registerReceiver(networkChangeReceiver, intentConnectivity, Context.RECEIVER_NOT_EXPORTED);
+        registerReceiver(onDownloadComplete, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
         setToolbarAsPlayer();
-        lvPlaylist = (SwipeMenuListView) findViewById(R.id.listViewPlaylists);
+        lvPlaylist = (ListView) findViewById(R.id.listViewPlaylists);
         lvPlaylistgrid = (ListView) findViewById(R.id.listViewPlaylistsgrid);
         playlistGrid = (GridView) findViewById(R.id.gridPlaylist);
-        expArtist = (SwipeMenuExpandableListView) findViewById(R.id.explistViewArtist);
-        lvSearch = (SwipeMenuListView) findViewById(R.id.listViewSearch);
-        lvSongs = (SwipeMenuListView) findViewById(R.id.listViewSongs);
-        lvSongsSmrt = (SwipeMenuListView) findViewById(R.id.listViewSmartSongs);
+        expArtist = (ExpandableListView) findViewById(R.id.explistViewArtist);
+        lvSearch = (ListView) findViewById(R.id.listViewSearch);
+        lvSongs = (ListView) findViewById(R.id.listViewSongs);
+        lvSongsSmrt = (ListView) findViewById(R.id.listViewSmartSongs);
         lvSmartPlaylist = (ListView) findViewById(R.id.subPlaylist);
-        lvschd = (SwipeMenuListView) findViewById(R.id.lvViewSchd);
-        lvschdview = (SwipeMenuListView) findViewById(R.id.lvViewSchd1);
+        lvschd = (ListView) findViewById(R.id.lvViewSchd);
+        lvschdview = (ListView) findViewById(R.id.lvViewSchd1);
         videoView = (VideoView) findViewById(R.id.video_view);
-
         layoutProgress = (LinearLayout) findViewById(R.id.layoutProgress);
         pbProcessing = (ProgressBar) findViewById(R.id.pbProcessing);
         rbcustompry = (RadioGroup) findViewById(R.id.rbcustompry);
@@ -1568,15 +1566,15 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             getAllPlaylist();
         }
         expandableContentMenu();
-     //   expAdvertisement();
+        expAdvertisement();
 
        // SwipeMenuExpandableAdvertisement();
-        swipeMenuEditPlayList();
+      //  swipeMenuEditPlayList();
         if (Utilities.isConnected()) {
             getNewCreatePlayList();
         }
         fiterschdweek();
-        swipeMenu();
+       // swipeMenu();
         SetTimerForMusic();
         SetTimeManageForPlayer();
 
@@ -1658,7 +1656,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         ArrayList<Advertisements> ads = getAdvertisementsToBeDownloaded();
 
         if ((songs != null && songs.size() > 0) || (ads != null && ads.size() > 0)) {
-
+            insertTasklog("Downloading in Progress");
             if (!AlenkaMedia.getInstance().isDownloadServiceRunning) {
                 startService(new Intent(HomeActivity.this, DownloadService.class).putExtra(Constants.TAG_START_DOWNLOAD_SERVICE, true));
                 doBindService();
@@ -1729,8 +1727,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         /*Log.e("internal", "Total Memory: " + bytesToHuman(totalMemory()));
         Log.e("internal", "Free Memory: " + bytesToHuman(freeMemory()));
         Log.e("internal", "Busy Memory: " + bytesToHuman(busyMemory()));*/
-        tvFreeSpace.setText(
-                bytesToHuman(freeMemory()));
+        tvFreeSpace.setText(bytesToHuman(freeMemory()));
     }
 
 
@@ -1832,7 +1829,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         return false;
     }
 
-    public void SwipeMenuExpandable() {
+   /* public void SwipeMenuExpandable() {
         SwipeMenuExpandableCreator creator = new SwipeMenuExpandableCreator() {
             @Override
             public void createGroup(SwipeMenu swipeMenu) {
@@ -1856,7 +1853,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             }
             return false;
         });
-    }
+    }*/
 
     public void setMarqueeTxt() {
         txtSongTitle.setSelected(true);
@@ -1974,7 +1971,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         });
     }
 
-    public void SwipeMenuExpandableAdvertisement() {
+   /* public void SwipeMenuExpandableAdvertisement() {
         SwipeMenuExpandableCreator creator = new SwipeMenuExpandableCreator() {
             @Override
             public void createGroup(SwipeMenu swipeMenu) {
@@ -2009,7 +2006,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             }
             return false;
         });
-    }
+    }*/
 
     public void UpdateAdsChd(int child) {
         try {
@@ -2192,7 +2189,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         Satad.setOnCheckedChangeListener(filterChipListener);
     }
 
-    public void swipeMenuEditPlayList() {
+   /* public void swipeMenuEditPlayList() {
         SwipeMenuCreator creator = menu -> {
             SwipeMenuItem deleteItem = new SwipeMenuItem(getApplicationContext());
             deleteItem.setBackground(new ColorDrawable(Color.WHITE));
@@ -2219,7 +2216,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             }
             return false;
         });
-    }
+    }*/
 
     public void editSelectedPlayList(int position) {
         dialogToModifyPlayList(position);
@@ -2320,13 +2317,19 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         pickerDialogmodify.show();
     }
 
-    public void swipeMenu() {
-        SwipeMenuCreator creator = menu -> {
-            SwipeMenuItem deleteItem = new SwipeMenuItem(getApplicationContext());
-            deleteItem.setBackground(new ColorDrawable(Color.WHITE));
-            deleteItem.setWidth(100);
-            deleteItem.setIcon(R.drawable.delete);
-            menu.addMenuItem(deleteItem);
+  /*  public void swipeMenu() {
+        SwipeMenuCreator creator = new SwipeMenuCreator() {
+            @Override
+            public void create(SwipeMenu menu) {
+                SwipeMenuItem delete=new SwipeMenuItem(getApplicationContext());
+                delete.setBackground(new ColorDrawable(Color.WHITE));
+                delete.setWidth(100);
+                delete.setIcon(R.drawable.delete);
+                menu.addMenuItem(delete);
+
+            }
+
+
         };
 
         lvSongs.setMenuCreator(creator);
@@ -2390,7 +2393,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             }
             return false;
         });
-    }
+    }*/
 
     public void getSchName() {
         schdtext = edtxtplaylistcreatenameschd.getText().toString();
@@ -2446,7 +2449,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
     public void expAdvertisement() {
         getAdvDisplay();
         getSchChildAdv();
-        advdisp = (SwipeMenuExpandableListView) findViewById(R.id.listViewadvetisement);
+        advdisp = (ExpandableListView) findViewById(R.id.listViewadvetisement);
         expadvListAdapter = new AdvExpandableAdapter(this, expAdvList, expAdvcollection);
         advdisp.setAdapter(expadvListAdapter);
 
@@ -2462,12 +2465,14 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         });
     }
 
-    public void fetchexpAdvertisement(ArrayList<Advertisements> arradsmin) {
-       // getAdvDisplay();
+    public void fetchexpAdvertisement() {
         expAdvList = new ArrayList<>();
-        expAdvList.addAll(arradsmin);
+        ArrayList<Advertisements> advDownload = new AdvertisementsManager(HomeActivity.this).getAdvertisementsThatAreDownloaded();
+        if (advDownload != null && advDownload.size() > 0) {
+            expAdvList.addAll(advDownload);
+        }
         getSchChildAdv();
-        advdisp = (SwipeMenuExpandableListView) findViewById(R.id.listViewadvetisement);
+        advdisp = (ExpandableListView) findViewById(R.id.listViewadvetisement);
         expadvListAdapter = new AdvExpandableAdapter(this, expAdvList, expAdvcollection);
         advdisp.setAdapter(expadvListAdapter);
 
@@ -2585,13 +2590,13 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
                 return true;
             });
 
-            SwipeMenuExpandable();
+           // SwipeMenuExpandable();
         } else {
             expArtListViewWithoutSearch();
         }
     }
 
-    public void expArtListViewWithoutSearch() {
+   public void expArtListViewWithoutSearch() {
         createArtistList();
         createChildArtistList();
         expArtistListAdapter = new ArtistExpandableAdapter(this, expArtistList, expArtistcollection);
@@ -2608,281 +2613,282 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             return true;
         });
 
-        SwipeMenuExpandable();
-    }
+        //SwipeMenuExpandable()
+       //
+       }
 
-    private void createArtistList(String query) {
-        expArtistList = new ArrayList<>();
-        ArrayList<Songs> artistSearch = new MySQLiteHelper(HomeActivity.this).getartistbysearch(query);
-        ArrayList<Songs> artistSearchNoRepeat = new ArrayList<Songs>();
-        if (artistSearch.size() > 0) {
-            for (Songs event : artistSearch) {
+        private void createArtistList(String query) {
+            expArtistList = new ArrayList<>();
+            ArrayList<Songs> artistSearch = new MySQLiteHelper(HomeActivity.this).getartistbysearch(query);
+            ArrayList<Songs> artistSearchNoRepeat = new ArrayList<Songs>();
+            if (artistSearch.size() > 0) {
+                for (Songs event : artistSearch) {
 
-                boolean isFound = false;
-                for (Songs e : artistSearchNoRepeat) {
-                    if (e.getAr_Name().equalsIgnoreCase(event.getAr_Name())) isFound = true;
-                }
+                    boolean isFound = false;
+                    for (Songs e : artistSearchNoRepeat) {
+                        if (e.getAr_Name().equalsIgnoreCase(event.getAr_Name())) isFound = true;
+                    }
 
-                if (!isFound) {
-                    artistSearchNoRepeat.add(event);
+                    if (!isFound) {
+                        artistSearchNoRepeat.add(event);
+                    }
                 }
             }
-        }
 
-        if (artistSearchNoRepeat != null && artistSearchNoRepeat.size() > 0) {
-            for (int i = 0; i < artistSearchNoRepeat.size(); i++) {
-                expArtistList.add(artistSearchNoRepeat.get(i).getAr_Name());
-            }
-        }
-    }
-
-    private void createArtistList() {
-        expArtistList = new ArrayList<>();
-        ArrayList<Songs> artistSearch = new MySQLiteHelper(HomeActivity.this).getartistbysearch();
-        ArrayList<Songs> artistSearchNoRepeat = new ArrayList<>();
-
-        if (artistSearch.size() > 0) {
-            for (Songs event : artistSearch) {
-
-                boolean isFound = false;
-                for (Songs e : artistSearchNoRepeat) {
-                    if (e.getAr_Name().equalsIgnoreCase(event.getAr_Name())) isFound = true;
-                }
-
-                if (!isFound) {
-                    artistSearchNoRepeat.add(event);
+            if (artistSearchNoRepeat != null && artistSearchNoRepeat.size() > 0) {
+                for (int i = 0; i < artistSearchNoRepeat.size(); i++) {
+                    expArtistList.add(artistSearchNoRepeat.get(i).getAr_Name());
                 }
             }
         }
 
-        if (artistSearchNoRepeat != null && artistSearchNoRepeat.size() > 0) {
-            for (int i = 0; i < artistSearchNoRepeat.size(); i++) {
-                expArtistList.add(artistSearchNoRepeat.get(i).getAr_Name());
-            }
-        }
-    }
+        private void createArtistList() {
+            expArtistList = new ArrayList<>();
+            ArrayList<Songs> artistSearch = new MySQLiteHelper(HomeActivity.this).getartistbysearch();
+            ArrayList<Songs> artistSearchNoRepeat = new ArrayList<>();
 
-    private void createChildArtistList() {
-        expArtistcollection = new HashMap<>();
-        int r = expArtistList.size();
-        for (int i = 0; i < r; i++) {
-            artistchildList = new ArrayList<>();
-            String artistNameInList = expArtistList.get(i);
-            ArrayList<Songs> songArtistSearch = new MySQLiteHelper(HomeActivity.this).getsongsbyartist(artistNameInList);
-            if (songArtistSearch != null && songArtistSearch.size() > 0) {
-                artistchildList.addAll(songArtistSearch);
-                expArtistcollection.put(expArtistList.get(i), artistchildList);
-            }
-        }
-    }
+            if (artistSearch.size() > 0) {
+                for (Songs event : artistSearch) {
 
-    private void createGroupList() {
-        contentmenugroupList = new ArrayList<>();
-        contentmenugroupList.add("Playlists");
-        contentmenugroupList.add("Schedules");
-        contentmenugroupList.add("Songs");
-        contentmenugroupList.add("Artists");
-        contentmenugroupList.add("Ads");
-    }
+                    boolean isFound = false;
+                    for (Songs e : artistSearchNoRepeat) {
+                        if (e.getAr_Name().equalsIgnoreCase(event.getAr_Name())) isFound = true;
+                    }
 
-    private void fillGenreRequest() {
-        try {
-
-            String url = Constants.SERVER + "getallgenre";
-
-            OkHttpClient client = new OkHttpClient();
-            Request request = new Request.Builder().url(url).header("Accept", "application/json").header("Content-Type", "application/json").build();
-            client.newCall(request).enqueue(new Callback() {
-                @Override
-                public void onFailure(Call call, IOException e) {
-                    String mMessage = e.getMessage();
-                    Log.w("failure Response", mMessage);
+                    if (!isFound) {
+                        artistSearchNoRepeat.add(event);
+                    }
                 }
+            }
 
-                @Override
-                public void onResponse(Call call, Response response) throws IOException {
-
-                    String mMessage = response.body().string();
-                    Log.e(TAG, mMessage);
-                    genreForSongs(mMessage);
+            if (artistSearchNoRepeat != null && artistSearchNoRepeat.size() > 0) {
+                for (int i = 0; i < artistSearchNoRepeat.size(); i++) {
+                    expArtistList.add(artistSearchNoRepeat.get(i).getAr_Name());
                 }
-            });
-        } catch (Exception e) {
-            e.getCause();
-        }
-
-    }
-
-    private void fillTagRequestDialog() {
-        try {
-            String txtEdit = edtsearchtags.getText().toString();
-            if (!txtEdit.equals("")) {
-                JSONObject jsonObject = new JSONObject();
-                jsonObject.put("SearchText", edtsearchtags.getText().toString());
-                new OkHttpUtil(HomeActivity.this, Constants.GetGenreTagSearch, jsonObject.toString(), HomeActivity.this, false, Constants.GetGenreTagSearch_Tag).callRequest();
-            } else {
-                searchNotFound();
             }
-        } catch (Exception e) {
-            e.getCause();
         }
-    }
 
-    private void fillTagRequest() {
-        try {
-            JSONObject jsonObject = new JSONObject();
-            jsonObject.put("GenreId", genreidtosend);
-            new OkHttpUtil(HomeActivity.this, Constants.GetGenreTags, jsonObject.toString(), HomeActivity.this, false, Constants.Get_TAG).callRequest();
-        } catch (Exception e) {
-            e.getCause();
-        }
-    }
-
-    private void genreForSongs(String response) {
-        try {
-            JSONArray jsonArray = new JSONArray(response);
-            arrgenre.add("--Select Genre--");
-            for (int i = 0; i < jsonArray.length(); i++) {
-                JSONObject jsonObject = jsonArray.getJSONObject(i);
-                String genre = jsonObject.getString("GenreName");
-                String genreId = jsonObject.getString("GenreId");
-                arrgenre.add(genre);
-                arrgenrekey.put(genre, genreId);
-
+        private void createChildArtistList() {
+            expArtistcollection = new HashMap<>();
+            int r = expArtistList.size();
+            for (int i = 0; i < r; i++) {
+                artistchildList = new ArrayList<>();
+                String artistNameInList = expArtistList.get(i);
+                ArrayList<Songs> songArtistSearch = new MySQLiteHelper(HomeActivity.this).getsongsbyartist(artistNameInList);
+                if (songArtistSearch != null && songArtistSearch.size() > 0) {
+                    artistchildList.addAll(songArtistSearch);
+                    expArtistcollection.put(expArtistList.get(i), artistchildList);
+                }
             }
-            runOnUiThread(() -> {
-                ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(HomeActivity.this, android.R.layout.simple_spinner_item, arrgenre);
-                arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-                spinnerfrGenre.setAdapter(arrayAdapter);
-                spinnerfrGenre.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        }
 
+        private void createGroupList() {
+            contentmenugroupList = new ArrayList<>();
+            contentmenugroupList.add("Playlists");
+            contentmenugroupList.add("Schedules");
+            contentmenugroupList.add("Songs");
+            contentmenugroupList.add("Artists");
+            contentmenugroupList.add("Ads");
+        }
+
+        private void fillGenreRequest() {
+            try {
+
+                String url = Constants.SERVER + "getallgenre";
+
+                OkHttpClient client = new OkHttpClient();
+                Request request = new Request.Builder().url(url).header("Accept", "application/json").header("Content-Type", "application/json").build();
+                client.newCall(request).enqueue(new Callback() {
                     @Override
-                    public void onItemSelected(AdapterView<?> adapterView, View view, int position, long id) {
-                        genreidtosend = "";
-                        Object item = adapterView.getItemAtPosition(position);
-                        if (item != null && (!item.equals("--Select Genre--"))) {
-                            genreidtosend = arrgenrekey.get(item);
-                            fillTagRequest();
-                            SelTags.clear();
-                        }
+                    public void onFailure(Call call, IOException e) {
+                        String mMessage = e.getMessage();
+                        Log.w("failure Response", mMessage);
                     }
 
                     @Override
-                    public void onNothingSelected(AdapterView<?> adapterView) {
-                        // TODO Auto-generated method stub
+                    public void onResponse(Call call, Response response) throws IOException {
+
+                        String mMessage = response.body().string();
+                        Log.e(TAG, mMessage);
+                        genreForSongs(mMessage);
                     }
                 });
+            } catch (Exception e) {
+                e.getCause();
+            }
+
+        }
+
+        private void fillTagRequestDialog() {
+            try {
+                String txtEdit = edtsearchtags.getText().toString();
+                if (!txtEdit.equals("")) {
+                    JSONObject jsonObject = new JSONObject();
+                    jsonObject.put("SearchText", edtsearchtags.getText().toString());
+                    new OkHttpUtil(HomeActivity.this, Constants.GetGenreTagSearch, jsonObject.toString(), HomeActivity.this, false, Constants.GetGenreTagSearch_Tag).callRequest();
+                } else {
+                    searchNotFound();
+                }
+            } catch (Exception e) {
+                e.getCause();
+            }
+        }
+
+        private void fillTagRequest() {
+            try {
+                JSONObject jsonObject = new JSONObject();
+                jsonObject.put("GenreId", genreidtosend);
+                new OkHttpUtil(HomeActivity.this, Constants.GetGenreTags, jsonObject.toString(), HomeActivity.this, false, Constants.Get_TAG).callRequest();
+            } catch (Exception e) {
+                e.getCause();
+            }
+        }
+
+        private void genreForSongs(String response) {
+            try {
+                JSONArray jsonArray = new JSONArray(response);
+                arrgenre.add("--Select Genre--");
+                for (int i = 0; i < jsonArray.length(); i++) {
+                    JSONObject jsonObject = jsonArray.getJSONObject(i);
+                    String genre = jsonObject.getString("GenreName");
+                    String genreId = jsonObject.getString("GenreId");
+                    arrgenre.add(genre);
+                    arrgenrekey.put(genre, genreId);
+
+                }
+                runOnUiThread(() -> {
+                    ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(HomeActivity.this, android.R.layout.simple_spinner_item, arrgenre);
+                    arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                    spinnerfrGenre.setAdapter(arrayAdapter);
+                    spinnerfrGenre.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+
+                        @Override
+                        public void onItemSelected(AdapterView<?> adapterView, View view, int position, long id) {
+                            genreidtosend = "";
+                            Object item = adapterView.getItemAtPosition(position);
+                            if (item != null && (!item.equals("--Select Genre--"))) {
+                                genreidtosend = arrgenrekey.get(item);
+                                fillTagRequest();
+                                SelTags.clear();
+                            }
+                        }
+
+                        @Override
+                        public void onNothingSelected(AdapterView<?> adapterView) {
+                            // TODO Auto-generated method stub
+                        }
+                    });
+                });
+            } catch (Exception e) {
+                e.getCause();
+            }
+        }
+
+        private void tagForSongs(String response) {
+            try {
+                arrtags.clear();
+                JSONArray jsonArray = new JSONArray(response);
+                for (int i = 0; i < jsonArray.length(); i++) {
+                    JSONObject jsonObject = jsonArray.getJSONObject(i);
+                    String tags = jsonObject.getString("TagName");
+                    String tagId = jsonObject.getString("TagId");
+                    arrtags.put(tags, tagId);
+                }
+                getTagData();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        private void tagSearch(String response) {
+            try {
+                arrtagssrch.clear();
+                if (response == null || response.equalsIgnoreCase("[]")) {
+                    searchNotFound();
+                    return;
+                }
+                JSONObject jsonObj = new JSONObject(response);
+                JSONArray jsonArray = jsonObj.getJSONArray("lstTag");
+                for (int i = 0; i < jsonArray.length(); i++) {
+                    JSONObject jsonObject = jsonArray.getJSONObject(i);
+                    String tags = jsonObject.getString("TagName");
+                    String tagid = jsonObject.getString("TagId");
+                    arrtagssrch.put(tags, tagid);
+                }
+                getTagDataSearch();
+
+
+            } catch (Exception e) {
+                e.getCause();
+            }
+        }
+
+        private void SongsForPlaylist(String response) {
+            try {
+                JSONObject jsonObject = new JSONObject(response);
+                String res = jsonObject.getString("Response");
+
+                if (res.equals("2")) {
+                    Utilities.showToast(HomeActivity.this, "No songs found for Criteria selected");
+                    SelTags.clear();
+                    return;
+
+                }
+                if (response != null) {
+                    Utilities.showToast(HomeActivity.this, "Playlist Created");
+                    clearPlayListForm();
+                    SelTags.clear();
+
+                } else {
+                    return;
+                }
+            } catch (Exception e) {
+                e.getCause();
+            }
+        }
+
+        public void openDialogForConfirmation() {
+            pickerDialogmodifyconfrm = new Dialog(HomeActivity.this);
+            pickerDialogmodifyconfrm.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pickerDialogmodifyconfrm.setContentView(R.layout.custom_alert_dialog_overlap_schd);
+            pickerDialogmodifyconfrm.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+            TextView mBtnYes = (TextView) pickerDialogmodifyconfrm.findViewById(R.id.btnyesmodify);
+            TextView mBtnNo = (TextView) pickerDialogmodifyconfrm.findViewById(R.id.btnnomodify);
+            mBtnYes.setOnClickListener(v -> {
+                if (Utilities.isConnected()) {
+                    resendRequest();
+                }
             });
-        } catch (Exception e) {
-            e.getCause();
+            mBtnNo.setOnClickListener(v -> pickerDialogmodifyconfrm.dismiss());
+            pickerDialog.show();
         }
-    }
 
-    private void tagForSongs(String response) {
-        try {
-            arrtags.clear();
-            JSONArray jsonArray = new JSONArray(response);
-            for (int i = 0; i < jsonArray.length(); i++) {
-                JSONObject jsonObject = jsonArray.getJSONObject(i);
-                String tags = jsonObject.getString("TagName");
-                String tagId = jsonObject.getString("TagId");
-                arrtags.put(tags, tagId);
+        private void getTagData() {
+            try {
+                mRecyclerView = (RecyclerView) findViewById(R.id.recyclelistviewgenre);
+                mRecyclerView.setVisibility(View.VISIBLE);
+                mAdapter = new RecyclerViewAdapter(getListData());
+                LinearLayoutManager manager = new LinearLayoutManager(HomeActivity.this);
+                LinearLayout.LayoutParams param = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 0.50f);
+                mRecyclerView.setLayoutParams(param);
+                mRecyclerView.setLayoutManager(manager);
+                mRecyclerView.setAdapter(mAdapter);
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-            getTagData();
-        } catch (Exception e) {
-            e.printStackTrace();
         }
-    }
 
-    private void tagSearch(String response) {
-        try {
-            arrtagssrch.clear();
-            if (response == null || response.equalsIgnoreCase("[]")) {
-                searchNotFound();
-                return;
+        private void getTagDataSearch() {
+            try {
+                mAdapter = new RecyclerViewAdapter(getListData1());
+                LinearLayoutManager manager = new LinearLayoutManager(HomeActivity.this);
+                mRecyclerViewTagsSearch.setLayoutManager(manager);
+                mRecyclerViewTagsSearch.setAdapter(mAdapter);
+
+            } catch (Exception e) {
+                e.getCause();
             }
-            JSONObject jsonObj = new JSONObject(response);
-            JSONArray jsonArray = jsonObj.getJSONArray("lstTag");
-            for (int i = 0; i < jsonArray.length(); i++) {
-                JSONObject jsonObject = jsonArray.getJSONObject(i);
-                String tags = jsonObject.getString("TagName");
-                String tagid = jsonObject.getString("TagId");
-                arrtagssrch.put(tags, tagid);
-            }
-            getTagDataSearch();
-
-
-        } catch (Exception e) {
-            e.getCause();
         }
-    }
-
-    private void SongsForPlaylist(String response) {
-        try {
-            JSONObject jsonObject = new JSONObject(response);
-            String res = jsonObject.getString("Response");
-
-            if (res.equals("2")) {
-                Utilities.showToast(HomeActivity.this, "No songs found for Criteria selected");
-                SelTags.clear();
-                return;
-
-            }
-            if (response != null) {
-                Utilities.showToast(HomeActivity.this, "Playlist Created");
-                clearPlayListForm();
-                SelTags.clear();
-
-            } else {
-                return;
-            }
-        } catch (Exception e) {
-            e.getCause();
-        }
-    }
-
-    public void openDialogForConfirmation() {
-        pickerDialogmodifyconfrm = new Dialog(HomeActivity.this);
-        pickerDialogmodifyconfrm.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        pickerDialogmodifyconfrm.setContentView(R.layout.custom_alert_dialog_overlap_schd);
-        pickerDialogmodifyconfrm.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
-        TextView mBtnYes = (TextView) pickerDialogmodifyconfrm.findViewById(R.id.btnyesmodify);
-        TextView mBtnNo = (TextView) pickerDialogmodifyconfrm.findViewById(R.id.btnnomodify);
-        mBtnYes.setOnClickListener(v -> {
-            if (Utilities.isConnected()) {
-                resendRequest();
-            }
-        });
-        mBtnNo.setOnClickListener(v -> pickerDialogmodifyconfrm.dismiss());
-        pickerDialog.show();
-    }
-
-    private void getTagData() {
-        try {
-            mRecyclerView = (RecyclerView) findViewById(R.id.recyclelistviewgenre);
-            mRecyclerView.setVisibility(View.VISIBLE);
-            mAdapter = new RecyclerViewAdapter(getListData());
-            LinearLayoutManager manager = new LinearLayoutManager(HomeActivity.this);
-            LinearLayout.LayoutParams param = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 0.50f);
-            mRecyclerView.setLayoutParams(param);
-            mRecyclerView.setLayoutManager(manager);
-            mRecyclerView.setAdapter(mAdapter);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void getTagDataSearch() {
-        try {
-            mAdapter = new RecyclerViewAdapter(getListData1());
-            LinearLayoutManager manager = new LinearLayoutManager(HomeActivity.this);
-            mRecyclerViewTagsSearch.setLayoutManager(manager);
-            mRecyclerViewTagsSearch.setAdapter(mAdapter);
-
-        } catch (Exception e) {
-            e.getCause();
-        }
-    }
 
     private void clearPlayListForm() {
         try {
@@ -3371,7 +3377,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
                     Collections.sort(arrAdvertisementsFixed, Comparator.comparing(str -> LocalTime.parse(str.getsTime(), formatter)));
                 }
             }
-            fetchexpAdvertisement(advertisements);
+           // fetchexpAdvertisement(advertisements);
         }
 
     }
@@ -3884,6 +3890,12 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         }
     }
 
+    public static HomeActivity getInstance() {
+        return hm;
+    }
+
+
+
     @OptIn(markerClass = UnstableApi.class)
     private void setVideoPath121(String path) {
         Log.e("Path", "Song path: " + path);
@@ -4193,6 +4205,9 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         });
     }
 
+
+
+
     private void adhanSelector() {
         adhswtch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
@@ -4445,14 +4460,16 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
 
     protected void onDestroy() {
         doUnbindService();
-
+        insertTasklog("Player stop");
         if (broadcastReceiver != null) {
             unregisterReceiver(broadcastReceiver);
         }
         if (networkChangeReceiver != null) {
             unregisterReceiver(networkChangeReceiver);
         }
-
+        if(onDownloadComplete!=null) {
+            unregisterReceiver(onDownloadComplete);
+        }
         stopService(new Intent(HomeActivity.this, DownloadService.class));
         if (videoView != null) {
             if (videoView.isPlaying())
@@ -4463,26 +4480,26 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
 
 
 
-/*
-    @Override
+
+    /*@Override
     protected void onPause() {
         try {
-          //  if (isReceiverRegistered(broadcastReceiver,Constants.ALARM_ACTION)) {
-            if (broadcastReceiver !=null) {
-                unregisterReceiver(broadcastReceiver);
+            super.onPause();
+            if(videoView.isPlaying())
+            {
+                videoView.stop();
             }
-//            }
 
-           // if (isReceiverRegistered(networkChangeReceiver,Constants.CONNECTIVITY_CHANGED)) {
             if (networkChangeReceiver !=null) {
                 unregisterReceiver(networkChangeReceiver);
             }
+            finish();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
-        super.onPause();
-    }
-*/
+    }*/
+
 
     private void sendDatabaseToServer() {
         new SendDatabaseToServerAsyncTask().execute();
@@ -4492,6 +4509,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
     protected void onStart() {
         super.onStart();
         sendDatabaseToServer();
+        insertTasklog("Starting Player");
         if (!isServiceRunning(ApplicationChecker.class)) {
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -4503,7 +4521,11 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         } else {
             Utilities.showToast(HomeActivity.this, "Service Already Running");
         }
+       // getApkver();
+       // checkApkver();
     }
+
+
 
 
     public long millicheckerads()
@@ -4522,7 +4544,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
     protected void onResume() {
         super.onResume();
         Log.e(TAG, "Starting timer");
-        //startRepeatingTimer(null);
+      //  startRepeatingTimer(null);
         //sendLastCrashLog();
         updatePlayerLoginStatus();
     }
@@ -4776,6 +4798,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             if (videoView.isPlaying()) {
                 videoView.stop();
             }
+        //    insertTasklog("Player Stop");
             AlenkaMedia.playlistStatus = -12;
             AlenkaMedia.currentPlaylistId = "";
             //  System.exit(2);
@@ -4853,6 +4876,13 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             e.printStackTrace();
         }
     }
+
+    public void insertTasklog(String task) {
+        PlayerStatusManager playerStatusManager = new PlayerStatusManager(HomeActivity.this);
+        playerStatusManager.inserttasklogs(task);
+    }
+
+
 
     public void insertAdvertisementStatus(String advId) {
         String currentDate = Utilities.currentDate();
@@ -5129,9 +5159,28 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
                 case Constants.UNSCHEDULED_ADVERTISEMENTS_TAG:
                     unScheduledAds();
                     break;
+
+
             }
         }
     }
+
+   public void checkverApi(String resp)
+   {
+        try {
+            JSONObject jsonObject = new JSONObject(resp);
+            String ver = jsonObject.getString("latest_version");
+            String apkurl = jsonObject.getString("apk_url");
+            downloadApkFile(HomeActivity.this,apkurl,"app-v1.2.0");
+
+        }
+        catch (Exception e)
+        {
+            
+        }
+
+   }
+
 
     @Override
     public void onError(Exception e, int tag) {
@@ -5212,6 +5261,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
                     txtSongArtist.setVisibility(View.VISIBLE);
                     NextxtSongTitle.setVisibility(View.VISIBLE);
                     NexttxtSongArtist.setVisibility(View.VISIBLE);
+                    insertTasklog("Playlist Starting");
                     getPlaylistsForCurrentTime();
                     pryStrtCounter = 0;
 
@@ -5222,6 +5272,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             case PlaylistWatcher.PLAYLIST_CHANGE: {
 
                 runOnUiThread(() -> {
+                    insertTasklog("Playlist Change");
                     if (videoView.isPlaying()) {
                         videoView.stop();
                     }
@@ -6467,7 +6518,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             case (R.id.btnUnSchedule): {
                 btnUnSchedule.setBackground(getResources().getDrawable(R.drawable.schedule_right_bg));
                 btnSchedule.setBackground(getResources().getDrawable(R.drawable.unschedule_bg));
-                advdisp.setVisibility(View.GONE);
+                //advdisp.setVisibility(View.GONE);
                 rvUnScheduleads.setVisibility(View.VISIBLE);
                 unScheduledAds();
             }
@@ -6549,7 +6600,6 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         currentlyPlayingSongAtIndex = index;
         btnPlayPause.setSelected(false);
         SelectionMiniPlayerPause();
-
         Handler mHandler = new Handler(getMainLooper());
         mHandler.post(() -> {
             txtSongTitle.setText(arrTotSong.get(currentlyPlayingSongAtIndex).getTitle());
@@ -6755,7 +6805,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         mHandler.post(() -> {
             String titleiddel = arrSongs.get(index).getTitle_Id();
             artistchildList.remove(deletePlayingSongAtIndex);
-            expArtistListAdapter.notifyDataSetChanged();
+           // expArtistListAdapter.notifyDataSetChanged();
             MySQLiteHelper sd = new MySQLiteHelper(HomeActivity.this);
             boolean y = sd.InsertData(titleiddel);
         });
@@ -6770,7 +6820,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         mHandler.post(() -> {
             arrAdvertisements.remove(deletePlayingAdvttAtIndex);
             expAdvList.remove(deletePlayingAdvttAtIndex);
-            expadvListAdapter.notifyDataSetChanged();
+           // expadvListAdapter.notifyDataSetChanged();
 
         });
     }
@@ -7138,7 +7188,7 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             SharedPreferences prefs = getSharedPreferences("listviewdelete", MODE_PRIVATE);
             String titleIdDel = prefs.getString("TitleidDelete", "Default");
             arrSearch.remove(deletePlayingSongAtIndex);
-            searchAdapter.notifyDataSetChanged();
+            searchAdapter.notify();
             MySQLiteHelper sd = new MySQLiteHelper(HomeActivity.this);
             boolean y = sd.InsertData(titleIdDel);
         });
@@ -7475,31 +7525,34 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
     public void showDialogToPlayAnySongFromExpand(int gp, int chd) {
         Object child = expArtistListAdapter.getGroup(gp);
         String k = expArtistcollection.get(child).get(chd).getSongPath();
-        txtSongTitle.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtSongArtist.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtSongTitleinList.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtArtistTitleinList.setText(artistchildList.get(chd).getAr_Name());
-        txtPreSongArtistinplayList.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtPreSongTitleinplayList.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtsongstitlesmrtsong.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtartisttitlesmrtsong.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtSongTitleinplayList.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtArtistTitleinplayList.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtSongTitleinplayListGrid.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtArtistTitleinplayListGrid.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtSongTitleinplayListGridtolist.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtArtistTitleinplayListGridtolist.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtSongTitleadvt.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtArtistTitleadvt.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtSongTitlesearch.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtArtistTitlesearch.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtSongTitlesetting.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtArtistTitlesetting.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txttitleplayersetting.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtartistplayersetting.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        txtSongTitlecm.setText(expArtistcollection.get(child).get(chd).getTitle());
-        txtArtistTitlecm.setText(expArtistcollection.get(child).get(chd).getAr_Name());
-        setVideoPath(k);
+        if(!k.equals("")) {
+            txtSongTitle.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtSongArtist.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtSongTitleinList.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtArtistTitleinList.setText(artistchildList.get(chd).getAr_Name());
+            txtPreSongArtistinplayList.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtPreSongTitleinplayList.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtsongstitlesmrtsong.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtartisttitlesmrtsong.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtSongTitleinplayList.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtArtistTitleinplayList.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtSongTitleinplayListGrid.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtArtistTitleinplayListGrid.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtSongTitleinplayListGridtolist.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtArtistTitleinplayListGridtolist.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtSongTitleadvt.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtArtistTitleadvt.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtSongTitlesearch.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtArtistTitlesearch.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtSongTitlesetting.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtArtistTitlesetting.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txttitleplayersetting.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtartistplayersetting.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            txtSongTitlecm.setText(expArtistcollection.get(child).get(chd).getTitle());
+            txtArtistTitlecm.setText(expArtistcollection.get(child).get(chd).getAr_Name());
+            setVideoPath(k);
+        }
+
     }
 
     public void showDialogToCreateSchedule() {
@@ -7740,6 +7793,33 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             e.getCause();
         }
     }
+
+    public void getApkver() {
+        try {
+            String url = "https://api.alenkamedia.com/andriodUpdate.json";
+
+            OkHttpClient client = new OkHttpClient();
+            Request request = new Request.Builder().url(url).header("Accept", "application/json").header("Content-Type", "application/json").build();
+
+            client.newCall(request).enqueue(new Callback() {
+                @Override
+                public void onFailure(Call call, IOException e) {
+                    String mMessage = e.getMessage();
+                    Log.w("failure Response", mMessage);
+                }
+
+                @Override
+                public void onResponse(Call call, Response response) throws IOException {
+
+                    String mMessage = response.body().string();
+                    checkverApi(mMessage);
+                }
+            });
+        } catch (Exception e) {
+            e.getCause();
+        }
+    }
+
 
     public void resendRequest() {
         try {
@@ -8028,7 +8108,9 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
         } catch (Exception e) {
             e.getCause();
         }
-    }    PlaylistLoaderListener playlistLoaderListener = new PlaylistLoaderListener() {
+    }
+
+    PlaylistLoaderListener playlistLoaderListener = new PlaylistLoaderListener() {
         @Override
         public void startedGettingPlaylist() {
 
@@ -8235,6 +8317,66 @@ public class HomeActivity extends AppCompatActivity implements DownloadListener,
             return null;
         }
     }
+
+    public void downloadApkFile(Context context, String url, String fileName) {
+        try {
+
+            DownloadManager downloadManager = (DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
+            Uri uri = Uri.parse(url);
+            DownloadManager.Request request = new DownloadManager.Request(uri);
+            request.setTitle("App Update Download")
+                    .setDescription("Downloading new APK file...")
+                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
+                    .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "update.apk");
+
+
+            long downloadId = downloadManager.enqueue(request);
+
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+
+    }
+
+    private BroadcastReceiver onDownloadComplete = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            long downloadId = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
+            installApk(context, "update.apk"); // Use the same filename as in downloadApkFile
+        }
+    };
+
+    public void installApk(Context context, String fileName) {
+        File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "update.apk");
+        if (file.exists()) {
+            String apkPath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) + "/update.apk";
+
+            // Execute the silent install
+            executeRootCommand("pm install -r " + apkPath);
+            // Generate URI using your FileProvider authority defined in Manifest
+           /* Uri apkUri = FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", file);
+            Intent installIntent = new Intent(Intent.ACTION_VIEW);
+            installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+            installIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            context.startActivity(installIntent);*/
+        }
+    }
+
+    private void executeRootCommand(String command) {
+        try {
+            Process process = Runtime.getRuntime().exec("su");
+            DataOutputStream os = new DataOutputStream(process.getOutputStream());
+            os.writeBytes(command + "\n");
+            os.writeBytes("exit\n");
+            os.flush();
+            process.waitFor();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
 
 }

@@ -18,6 +18,7 @@ import com.alenkasmartaudioplayer.utils.Utilities;
 /*import com.baoyz.BuildConfig;*/
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.sql.SQLException;
@@ -30,6 +31,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.jar.JarException;
 
 /**
  * Created by love on 4/6/17.
@@ -78,6 +80,27 @@ public class PlayerStatusManager implements OkHttpUtil.OkHttpResponse {
             e.printStackTrace();
         }
     }
+
+    public void inserttasklogs(String task)
+    {
+        try {
+            JSONArray jsonArray=new JSONArray();
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("sDate", Utilities.currentDate());
+            jsonObject.put("sTime",Utilities.currentTime());
+            jsonObject.put("taskdesc",task);
+            jsonObject.put("TokenId", SharedPreferenceUtil.getStringPreference(this.context, Constants.TOKEN_ID));
+            jsonArray.put(jsonObject);
+
+            new OkHttpUtil(this.context, Constants.Tasklog, jsonArray.toString(),
+                    PlayerStatusManager.this, false,
+                    Constants.Tasklog_tag).
+                    callRequest();
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
     public void insertAdvPlayerStatus(PlayerStatus playerStatus) {
         try {
@@ -156,6 +179,7 @@ public class PlayerStatusManager implements OkHttpUtil.OkHttpResponse {
                     jsonObject.put("TokenId", SharedPreferenceUtil.getStringPreference(this.context, Constants.TOKEN_ID));
                     jsonArray.put(jsonObject);
                 }
+
             } else {
                 JSONObject jsonObject = new JSONObject();
                 jsonArray.put(jsonObject);
@@ -305,7 +329,7 @@ public class PlayerStatusManager implements OkHttpUtil.OkHttpResponse {
                 jsonObject.put("totalSong", songsDownloaded);
                 jsonObject.put("TokenId", SharedPreferenceUtil.getStringPreference(PlayerStatusManager.this.context, Constants.TOKEN_ID));
 //                jsonObject.put("verNo",Utilities.getAndroidVersion());
-                jsonObject.put("verNo", "3.33");
+                jsonObject.put("verNo", "3.34");
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -397,6 +421,10 @@ public class PlayerStatusManager implements OkHttpUtil.OkHttpResponse {
             break;
             case Constants.DOWNLOADINGPROCESS_TAG: {
                 Log.e("Updated download status", response);
+            }
+            break;
+            case Constants.Tasklog_tag: {
+                Log.e("Updated status", response);
             }
             break;
             case Constants.UPDATE_PLAYLIST_DOWNLOADED_SONGS_TAG: {

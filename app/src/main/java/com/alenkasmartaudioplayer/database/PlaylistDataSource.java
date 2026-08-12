@@ -180,9 +180,7 @@ public class PlaylistDataSource {
         String query = "select * from " + MySQLiteHelper.TABLE_PLAYLIST + " where "
                 + MySQLiteHelper.COLUMN_START_TIME_IN_MILI + " <= " + currentTimeInMilli + " and "
                 + MySQLiteHelper.COLUMN_END_TIME_IN_MILI + " > " + currentTimeInMilli + " and "
-                + MySQLiteHelper.COLUMN_Week_Id + " = " + String.valueOf(Utilities.getCurrentDayNumber())+ " and "
-                + MySQLiteHelper.COLUMN_StartDate + " <= " + "'" + String.valueOf(Utilities.currentDateTempPlaylist()) + "'" + " and "
-                + MySQLiteHelper.COLUMN_EndDate + " >= " + "'" + String.valueOf(Utilities.currentDateTempPlaylist()) + "'"
+                + MySQLiteHelper.COLUMN_Week_Id + " = " + String.valueOf(Utilities.getCurrentDayNumber())
                 + " and " + MySQLiteHelper.COLUMN_PlayingType + " = ?";
 
 
@@ -294,9 +292,6 @@ public class PlaylistDataSource {
         ArrayList<Playlist> playlists = new ArrayList<Playlist>();
         String query = "select * from " + MySQLiteHelper.TABLE_PLAYLIST
                 + " where " + MySQLiteHelper.COLUMN_Week_Id + " = " + String.valueOf(Utilities.getCurrentDayNumber()) + " and "
-                + MySQLiteHelper.COLUMN_StartDate + " <= " + "'" + String.valueOf(Utilities.currentDateTempPlaylist()) + "'" + " and "
-                + MySQLiteHelper.COLUMN_EndDate + " >= " + "'" + String.valueOf(Utilities.currentDateTempPlaylist()) + "'"
-                +" and "
                 + MySQLiteHelper.COLUMN_PlayingType + " = ?";
                 //" and "
                 //+ MySQLiteHelper.COLUMN_StartDate + " <= " + "'" + String.valueOf(Utilities.currentDateTempPlaylist()) + "'" + " and "

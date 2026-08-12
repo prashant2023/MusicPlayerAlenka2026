@@ -26,6 +26,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     //  HomeActivity hm=new HomeActivity();
     private static final String TAG = "FCM Service";
 
+
     public static String readFromFile(Context context) {
 
         String ret = "";

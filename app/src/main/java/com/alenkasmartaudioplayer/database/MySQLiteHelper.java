@@ -257,14 +257,12 @@ public class MySQLiteHelper extends SQLiteOpenHelper {
 
         Log.w(MySQLiteHelper.class.getName(),
                 "Upgrading database from version " + oldVersion + " to "
-                        + newVersion + ", which will destroy all old data");
-
-//        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PLAYLIST);
-//        db.execSQL("DROP TABLE IF EXISTS " + TABLE_SONGS);
-//        db.execSQL("DROP TABLE IF EXISTS "+ TABLE_PRAYER);
-//        db.execSQL("DROP TABLE IF EXISTS "+ TABLE_ADVERTISEMENT);
-//        db.execSQL("DROP TABLE IF EXISTS "+ TABLE_PLAYER_STATUS);
-//        onCreate(db);
+                        + newVersion + ", which will destroy all old data");db.execSQL("DROP TABLE IF EXISTS " + TABLE_PLAYLIST);
+       db.execSQL("DROP TABLE IF EXISTS " + TABLE_SONGS);
+       db.execSQL("DROP TABLE IF EXISTS "+ TABLE_PRAYER);
+       db.execSQL("DROP TABLE IF EXISTS "+ TABLE_ADVERTISEMENT);
+       db.execSQL("DROP TABLE IF EXISTS "+ TABLE_PLAYER_STATUS);
+        onCreate(db);
 
         if (oldVersion == 1 && newVersion == 2)
             db.execSQL(ADD_FADING_COLUMN_TO_PLAYLIST_TABLE);

@@ -4,16 +4,15 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import android.widget.TextView;
 
 import com.alenkasmartaudioplayer.R;
 import com.alenkasmartaudioplayer.models.ViewSchedulePlaylist;
-import com.baoyz.swipemenulistview.BaseSwipeListAdapter;
-import com.baoyz.swipemenulistview.ContentViewWrapper;
 
 import java.util.ArrayList;
 
-public class ScheduleAdapter extends BaseSwipeListAdapter {
+public class ScheduleAdapter extends BaseAdapter {
     Context context;
     int layoutResourceId;
     ArrayList<ViewSchedulePlaylist> data = new ArrayList<ViewSchedulePlaylist>();
@@ -42,35 +41,36 @@ public class ScheduleAdapter extends BaseSwipeListAdapter {
     }
 
     @Override
-    public ContentViewWrapper getViewAndReusable(final int position, View convertView, final ViewGroup viewGroup) {
-
+    public View getView(int i, View view, ViewGroup viewGroup) {
         RecordHolder holder;
 
         LayoutInflater inflater = (LayoutInflater) context
                 .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
-        if (convertView == null) {
-            convertView = inflater.inflate(layoutResourceId, null);
+        if (view == null) {
+            view = inflater.inflate(layoutResourceId, null);
             holder = new RecordHolder();
-            holder.txtTitle = (TextView) convertView.findViewById(R.id.viewplaylistdisp);
-            holder.txtStarttime = (TextView) convertView.findViewById(R.id.viewsttime);
-            holder.txtEndTime = (TextView) convertView.findViewById(R.id.viewettime);
-            holder.txtweekid = (TextView) convertView.findViewById(R.id.viewweekday);
+            holder.txtTitle = (TextView) view.findViewById(R.id.viewplaylistdisp);
+            holder.txtStarttime = (TextView) view.findViewById(R.id.viewsttime);
+            holder.txtEndTime = (TextView) view.findViewById(R.id.viewettime);
+            holder.txtweekid = (TextView) view.findViewById(R.id.viewweekday);
 
-            convertView.setTag(holder);
+            view.setTag(holder);
         } else {
-            holder = (RecordHolder) convertView.getTag();
+            holder = (RecordHolder) view.getTag();
         }
 
-        ViewSchedulePlaylist item = data.get(position);
+        ViewSchedulePlaylist item = data.get(i);
         holder.txtTitle.setText(item.getsplPlaylist_Name());
         holder.txtStarttime.setText("Start:" + item.getStartTime());
         holder.txtEndTime.setText("End:" + item.getEndTime());
         holder.txtweekid.setText("Day:" + item.getweekid());
 
 
-        return new ContentViewWrapper(convertView, true);
+        return view;
     }
+
+
 
     public static class RecordHolder {
         TextView txtTitle, txtStarttime, txtEndTime, txtweekid;

@@ -50,19 +50,20 @@ task clean(type: Delete) {
 
 */
 
-buildscript {
-    //ext.kotlin_version = '1.5.31'
-    repositories {
-        mavenCentral()
-        google()
-        jcenter()
-        maven { url 'https://jitpack.io' }
-    }
+    buildscript {
+        //ext.kotlin_version = '1.5.31'
+        repositories {
+            mavenCentral()
+            google()
+            jcenter()
+            maven { url 'https://jitpack.io' }
+        }
 
-    /*dependencies {
+        /*dependencies {
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }*/
-}
+    }
+
 
 plugins {
     id 'com.android.application' version '8.4.1' apply false

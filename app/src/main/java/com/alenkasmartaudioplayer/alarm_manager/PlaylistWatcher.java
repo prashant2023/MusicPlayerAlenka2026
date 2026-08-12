@@ -601,8 +601,16 @@ public class PlaylistWatcher implements PlaylistLoaderListener {
     }
 
     public void setAdvertisements() {
+        String advertisementTypeMinute = SharedPreferenceUtil.getStringPreference(this.context,
+                AlenkaMediaPreferences.is_Minute_Adv);
+
+        if (advertisementTypeMinute != null && !advertisementTypeMinute.equals("")) {
+            ADVERTISEMENT_TYPE1 = "1";
+        }
+
         String advertisementTypeTime = SharedPreferenceUtil.getStringPreference(this.context,
-                AlenkaMediaPreferences.is_Time_Adv);
+                    AlenkaMediaPreferences.is_Time_Adv);
+
 
         /*if (advertisementTypeSong != null && !advertisementTypeSong.equals("")) {
             ADVERTISEMENT_TYPE2 = "2";

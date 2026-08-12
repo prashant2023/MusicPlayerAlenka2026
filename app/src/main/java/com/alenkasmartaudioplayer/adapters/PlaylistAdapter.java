@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
+import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -22,15 +23,12 @@ import com.alenkasmartaudioplayer.application.AlenkaMedia;
 import com.alenkasmartaudioplayer.mediamanager.PlaylistManager;
 import com.alenkasmartaudioplayer.models.Playlist;
 import com.alenkasmartaudioplayer.models.Songs;
-import com.baoyz.swipemenulistview.BaseSwipeListAdapter;
-import com.baoyz.swipemenulistview.ContentViewWrapper;
-
 import java.util.ArrayList;
 
 /**
  * Created by ParasMobile on 6/17/2016.
  */
-public class PlaylistAdapter extends BaseSwipeListAdapter {
+public class PlaylistAdapter extends BaseAdapter {
     public static String cmpplaylistid = "";
     public int t = 0;
     public int currentlyPlayingAt = 0;
@@ -46,10 +44,7 @@ public class PlaylistAdapter extends BaseSwipeListAdapter {
         this.mListView = listView;
     }
 
-    public void setOnClickListener(AdapterView.OnItemClickListener listener) {
 
-        this.mListView.setOnItemClickListener(listener);
-    }
 
     @Override
     public int getCount() {
@@ -57,42 +52,44 @@ public class PlaylistAdapter extends BaseSwipeListAdapter {
     }
 
     @Override
-    public Object getItem(int position) {
-        return playlistModal.get(position);
+    public Object getItem(int i) {
+        return playlistModal.get(i);
+    }
+
+
+    @Override
+    public long getItemId(int i) {
+        return 0;
     }
 
     @Override
-    public long getItemId(int position) {
-        return position;
-    }
-
-    @Override
-    public ContentViewWrapper getViewAndReusable(final int position, View convertView, final ViewGroup viewGroup) {
+    public View getView(int i, View view, ViewGroup viewGroup) {
         final ViewHolder holder;
 
         LayoutInflater inflater = (LayoutInflater) context
                 .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
-        if (convertView == null) {
+        if (view == null) {
             // get layout from list_item.xml ( Defined Below )
-            convertView = inflater.inflate(R.layout.predefineplaylistitem, null);
+            view = inflater.inflate(R.layout.predefineplaylistitem, null);
             holder = new ViewHolder();
-            holder.textview = (TextView) convertView.findViewById(R.id.grid_item_label);
-            holder.circularpb = (ProgressBar) convertView.findViewById(R.id.pbcircularProcessing);
-            holder.playIcon = (ImageView) convertView.findViewById(R.id.play_icon);
-            holder.pblayout = (RelativeLayout) convertView.findViewById(R.id.pblayout);
-            holder.layout = (LinearLayout) convertView.findViewById(R.id.wholelayout);
-            holder.tvDownloadPer = (TextView) convertView.findViewById(R.id.tvDownloadPer);
+            holder.textview = (TextView) view.findViewById(R.id.grid_item_label);
+            holder.circularpb = (ProgressBar) view.findViewById(R.id.pbcircularProcessing);
+            holder.playIcon = (ImageView) view.findViewById(R.id.play_icon);
+            holder.pblayout = (RelativeLayout) view.findViewById(R.id.pblayout);
+            holder.layout = (LinearLayout) view.findViewById(R.id.wholelayout);
+            holder.tvDownloadPer = (TextView) view.findViewById(R.id.tvDownloadPer);
 
-            convertView.setTag(holder);
-            convertView.setSelected(true);
-            convertView.setPressed(true);
+            view.setTag(holder);
+            view.setSelected(true);
+            view.setPressed(true);
 
         } else {
-            holder = (ViewHolder) convertView.getTag();
+            holder = (ViewHolder) view.getTag();
         }
 
-        final Playlist modal = (Playlist) getItem(position);
+        final Playlist modal = (Playlist) getItem(i);
+
         if (HomeActivity.arrPlaylists.size() > 0) {
             if (modal.getsplPlaylist_Id().equals(HomeActivity.arrPlaylists.get(0).getsplPlaylist_Id())) {
                 holder.layout.setBackground(ContextCompat.getDrawable(context, R.drawable.currentplaylist));
@@ -173,13 +170,12 @@ public class PlaylistAdapter extends BaseSwipeListAdapter {
                 holder.playIcon.setVisibility(View.INVISIBLE);
                 holder.circularpb.setVisibility(View.VISIBLE);
                 holder.tvDownloadPer.setVisibility(View.VISIBLE);
-                ((HomeActivity) context).startDownloadingManualPlayList(position);
+                ((HomeActivity) context).startDownloadingManualPlayList(i);
             } else {
-                ((HomeActivity) context).showDialogToPlayAnyPlaylist(position);
+                ((HomeActivity) context).showDialogToPlayAnyPlaylist(i);
             }
         });
-
-        return new ContentViewWrapper(convertView, true);
+        return view;
     }
 
     public static class ViewHolder {

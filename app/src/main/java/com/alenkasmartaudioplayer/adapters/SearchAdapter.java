@@ -6,22 +6,18 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-
-import androidx.annotation.OptIn;
-import androidx.media3.common.util.UnstableApi;
-
 import com.alenkasmartaudioplayer.R;
 import com.alenkasmartaudioplayer.activities.HomeActivity;
 import com.alenkasmartaudioplayer.models.Songs;
-import com.baoyz.swipemenulistview.BaseSwipeListAdapter;
-import com.baoyz.swipemenulistview.ContentViewWrapper;
+
 
 import java.util.ArrayList;
 
-public class SearchAdapter extends BaseSwipeListAdapter {
+public class SearchAdapter extends BaseAdapter {
     ArrayList<Songs> SongsModal;
     Context context;
 
@@ -45,33 +41,33 @@ public class SearchAdapter extends BaseSwipeListAdapter {
         return position;
     }
 
-    @OptIn(markerClass = UnstableApi.class) @Override
-    public ContentViewWrapper getViewAndReusable(final int i, View convertView, ViewGroup viewGroup) {
+    @Override
+    public View getView(int i, View view, ViewGroup viewGroup) {
         final SearchAdapter.ViewHolder holder;
 
         LayoutInflater inflater = (LayoutInflater) context
                 .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
-        if (convertView == null) {
+        if (view == null) {
             // get layout from list_item.xml ( Defined Below )
-            convertView = inflater.inflate(R.layout.song_list_item, null);
+            view  = inflater.inflate(R.layout.song_list_item, null);
 
             holder = new ViewHolder();
-            holder.textview1 = (TextView) convertView.findViewById(R.id.songtitle);
-            holder.textview3 = (TextView) convertView.findViewById(R.id.listsongduration);
-            holder.textview2 = (TextView) convertView.findViewById(R.id.songArtist);
-            holder.img1 = (ImageView) convertView.findViewById(R.id.playinlistselection);
-            holder.img2 = (ImageView) convertView.findViewById(R.id.recyclebin);
+            holder.textview1 = (TextView) view .findViewById(R.id.songtitle);
+            holder.textview3 = (TextView) view .findViewById(R.id.listsongduration);
+            holder.textview2 = (TextView) view .findViewById(R.id.songArtist);
+            holder.img1 = (ImageView) view .findViewById(R.id.playinlistselection);
+            holder.img2 = (ImageView) view .findViewById(R.id.recyclebin);
 
-            holder.rlBackground = (RelativeLayout) convertView.findViewById(R.id.background);
+            holder.rlBackground = (RelativeLayout) view .findViewById(R.id.background);
 
             holder.textview1.setTextColor(Color.BLACK);
             holder.textview2.setTextColor(Color.DKGRAY);
             holder.textview3.setTextColor(Color.BLACK);
-            convertView.setTag(holder);
+            view.setTag(holder);
 
         } else {
-            holder = (SearchAdapter.ViewHolder) convertView.getTag();
+            holder = (SearchAdapter.ViewHolder) view .getTag();
         }
         final Songs modal = (Songs) getItem(i);
 
@@ -89,11 +85,15 @@ public class SearchAdapter extends BaseSwipeListAdapter {
             editor.putString("TitleidDelete", modal.getTitle_Id());
             editor.putString("TitleDelete", modal.getTitle());
             editor.commit();
-            ((HomeActivity) context).DeleteSongsListView(i);
+           // ((HomeActivity) context).DeleteSongsListView(i);
 
         });
-        return new ContentViewWrapper(convertView, true);
+        return view;
     }
+
+
+
+
 
     public static class ViewHolder {
         public TextView textview1, textview2, textview3;

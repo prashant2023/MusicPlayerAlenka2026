@@ -324,7 +324,7 @@
                 android:textColor="#ffffff"
                 android:textStyle="bold" />
 
-            <com.baoyz.swipemenulistview.SwipeMenuListView
+            <ListView
                 android:id="@+id/lvViewSchd"
                 android:layout_width="match_parent"
                 android:layout_height="550dp"
@@ -333,7 +333,7 @@
                 android:divider="@android:color/transparent"
                 android:dividerHeight="18.0sp">
 
-            </com.baoyz.swipemenulistview.SwipeMenuListView>
+            </ListView>
 
         </RelativeLayout>
     </ScrollView>

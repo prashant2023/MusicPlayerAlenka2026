@@ -7,19 +7,18 @@ import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.BaseExpandableListAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.alenkasmartaudioplayer.R;
 import com.alenkasmartaudioplayer.activities.HomeActivity;
 import com.alenkasmartaudioplayer.models.Songs;
-import com.baoyz.expandablelistview.BaseSwipeMenuExpandableListAdapter;
-import com.baoyz.swipemenulistview.ContentViewWrapper;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class ArtistExpandableAdapter extends BaseSwipeMenuExpandableListAdapter {
+public class ArtistExpandableAdapter extends BaseExpandableListAdapter {
     private final Activity context;
     private final HashMap<String, ArrayList<Songs>> laptopCollections;
     private final ArrayList<String> laptops;
@@ -40,56 +39,7 @@ public class ArtistExpandableAdapter extends BaseSwipeMenuExpandableListAdapter 
         return childPosition;
     }
 
-    @Override
-    public ContentViewWrapper getGroupViewAndReUsable(int i, boolean b, View convertView, ViewGroup viewGroup) {
-        String headerTitle = (String) getGroup(i);
-        // final Songs modal = (Songs)getGroup(groupPosition);
-        if (convertView == null) {
-            LayoutInflater infalInflater = (LayoutInflater) context
-                    .getSystemService(
-                            Context.LAYOUT_INFLATER_SERVICE);
-            convertView = infalInflater.inflate(R.layout.contentmenuparent,
-                    null);
-        }
-        TextView item = (TextView) convertView.findViewById(R.id.textviewcontentmenuitem);
-        //ImageView imgcv = (ImageView) convertView.findViewById(R.id.contentviewdifficons);
-        item.setTypeface(null, Typeface.BOLD);
-        item.setText(headerTitle);
-        return new ContentViewWrapper(convertView, true);
-    }
 
-    @Override
-    public ContentViewWrapper getChildViewAndReUsable(final int i, final int i1, boolean b, View convertView, ViewGroup viewGroup) {
-
-        LayoutInflater inflater = context.getLayoutInflater();
-
-        if (convertView == null) {
-            convertView = inflater.inflate(R.layout.searchartistsongitem, null);
-        }
-        TextView item = (TextView) convertView.findViewById(R.id.songtitle);
-        TextView duration = (TextView) convertView.findViewById(R.id.listsongduration);
-        ImageView imgsong = (ImageView) convertView.findViewById(R.id.music_icon);
-        ImageView imgplaydialog = (ImageView) convertView.findViewById(R.id.playinsearch);
-        ImageView imgbin = (ImageView) convertView.findViewById(R.id.recyclebin);
-
-        Songs modal = (Songs) getChild(i, i1);
-
-        item.setText(modal.getTitle());
-        duration.setText(modal.getT_Time().substring(3));
-
-        item.setTextColor(Color.BLACK);
-        duration.setTextColor(Color.BLACK);
-        imgplaydialog.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                ((HomeActivity) context).showDialogToPlayAnySongFromExpand(i, i1);
-
-            }
-        });
-
-        return new ContentViewWrapper(convertView, true);
-    }
 
     public int getChildrenCount(int groupPosition) {
         try {
@@ -113,18 +63,57 @@ public class ArtistExpandableAdapter extends BaseSwipeMenuExpandableListAdapter 
         return groupPosition;
     }
 
-    @Override
-    public boolean isGroupSwipable(int i) {
-        return false;
-    }
-
-    @Override
-    public boolean isChildSwipable(int i, int i1) {
-        return true;
-    }
 
     public boolean hasStableIds() {
         return true;
+    }
+
+    @Override
+    public View getGroupView(int i, boolean b, View view, ViewGroup viewGroup) {
+        String headerTitle = (String) getGroup(i);
+        if (view == null) {
+            LayoutInflater infalInflater = (LayoutInflater) context
+                    .getSystemService(
+                            Context.LAYOUT_INFLATER_SERVICE);
+            view = infalInflater.inflate(R.layout.contentmenuparent,
+                    null);
+        }
+        TextView item = (TextView)view.findViewById(R.id.textviewcontentmenuitem);
+        //ImageView imgcv = (ImageView) convertView.findViewById(R.id.contentviewdifficons);
+        item.setTypeface(null, Typeface.BOLD);
+        item.setText(headerTitle);
+        return view;
+    }
+
+    @Override
+    public View getChildView(int i, int i1, boolean b, View view, ViewGroup viewGroup) {
+        LayoutInflater inflater = context.getLayoutInflater();
+
+        if (view == null) {
+            view = inflater.inflate(R.layout.searchartistsongitem, null);
+        }
+        TextView item = (TextView)view.findViewById(R.id.songtitle);
+        TextView duration = (TextView) view.findViewById(R.id.listsongduration);
+        ImageView imgsong = (ImageView) view.findViewById(R.id.music_icon);
+        ImageView imgplaydialog = (ImageView) view.findViewById(R.id.playinsearch);
+        ImageView imgbin = (ImageView) view.findViewById(R.id.recyclebin);
+
+        Songs modal = (Songs) getChild(i, i1);
+
+        item.setText(modal.getTitle());
+        duration.setText(modal.getT_Time().substring(3));
+
+        item.setTextColor(Color.BLACK);
+        duration.setTextColor(Color.BLACK);
+        imgplaydialog.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ((HomeActivity) context).showDialogToPlayAnySongFromExpand(i, i1);
+
+            }
+        });
+
+        return view;
     }
 
     public boolean isChildSelectable(int groupPosition, int childPosition) {

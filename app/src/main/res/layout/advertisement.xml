@@ -71,7 +71,7 @@
         </LinearLayout>
 
 
-        <com.baoyz.expandablelistview.SwipeMenuExpandableListView
+        <ExpandableListView
             android:id="@+id/listViewadvetisement"
             android:layout_width="match_parent"
             android:layout_height="0dp"

@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -12,11 +13,10 @@ import android.widget.TextView;
 import com.alenkasmartaudioplayer.R;
 import com.alenkasmartaudioplayer.activities.HomeActivity;
 import com.alenkasmartaudioplayer.models.Songs;
-import com.baoyz.swipemenulistview.BaseSwipeListAdapter;
-import com.baoyz.swipemenulistview.ContentViewWrapper;
+
 
 import java.util.ArrayList;
-public class SmartplaylistSongAdapter extends BaseSwipeListAdapter {
+public class SmartplaylistSongAdapter extends BaseAdapter {
     ArrayList<Songs> SongsModal;
     Context context;
 
@@ -46,32 +46,32 @@ public class SmartplaylistSongAdapter extends BaseSwipeListAdapter {
     }
 
     @Override
-    public ContentViewWrapper getViewAndReusable(final int position, View convertView, ViewGroup parent) {
+    public View getView(int i, View view, ViewGroup viewGroup) {
         final SmartplaylistSongAdapter.ViewHolder holder;
 
         LayoutInflater inflater = (LayoutInflater) context
                 .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
-        if (convertView == null) {
-            convertView = inflater.inflate(R.layout.smartsong_list_item, null);
+        if (view == null) {
+            view= inflater.inflate(R.layout.smartsong_list_item, null);
             holder = new SmartplaylistSongAdapter.ViewHolder();
-            holder.textview1 = (TextView) convertView.findViewById(R.id.songtitlesmrt);
-            holder.textview3 = (TextView) convertView.findViewById(R.id.listsongdurationsmrt);
-            holder.textview2 = (TextView) convertView.findViewById(R.id.songArtistsmrt);
-            holder.img1 = (ImageView) convertView.findViewById(R.id.music_icon);
-            holder.img3 = (ImageView) convertView.findViewById(R.id.playinlistselectionsmrt);
-            holder.img2 = (ImageView) convertView.findViewById(R.id.recyclebin);
-            holder.rlBackground = (RelativeLayout) convertView.findViewById(R.id.background);
+            holder.textview1 = (TextView) view.findViewById(R.id.songtitlesmrt);
+            holder.textview3 = (TextView) view.findViewById(R.id.listsongdurationsmrt);
+            holder.textview2 = (TextView) view.findViewById(R.id.songArtistsmrt);
+            holder.img1 = (ImageView) view.findViewById(R.id.music_icon);
+            holder.img3 = (ImageView) view.findViewById(R.id.playinlistselectionsmrt);
+            holder.img2 = (ImageView) view.findViewById(R.id.recyclebin);
+            holder.rlBackground = (RelativeLayout) view.findViewById(R.id.background);
 
             holder.textview1.setTextColor(Color.BLACK);
             holder.textview2.setTextColor(Color.DKGRAY);
             holder.textview3.setTextColor(Color.BLACK);
-            convertView.setTag(holder);
+            view.setTag(holder);
 
         } else {
-            holder = (SmartplaylistSongAdapter.ViewHolder) convertView.getTag();
+            holder = (SmartplaylistSongAdapter.ViewHolder) view.getTag();
         }
-        final Songs modal = (Songs) getItem(position);
+        final Songs modal = (Songs) getItem(i);
 
         holder.textview1.setText(modal.getTitle());
         holder.textview2.setText(modal.getAr_Name());
@@ -79,7 +79,7 @@ public class SmartplaylistSongAdapter extends BaseSwipeListAdapter {
 
         holder.rlBackground.setBackgroundColor(Color.TRANSPARENT);
 
-        holder.img3.setOnClickListener(v -> ((HomeActivity) context).showDialogToPlayAnySong(position));
+        holder.img3.setOnClickListener(v -> ((HomeActivity) context).showDialogToPlayAnySong(i));
 
         holder.img2.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -93,8 +93,10 @@ public class SmartplaylistSongAdapter extends BaseSwipeListAdapter {
 
             }
         });
-        return new ContentViewWrapper(convertView, true);
+        return view;
     }
+
+
 
    /* @Override
     public boolean isEnabled(int position) {
